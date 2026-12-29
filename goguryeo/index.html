@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고구려~후고구려 왕 마스터 | 주몽부터 궁예까지</title>
+  <style>
+    :root {
+      --bg-hanji: #f7f3e8;
+      --bg-hanji-dark: #ebe3d0;
+      --card-bg: #fffdf8;
+      --ink: #2a221d;
+      --ink-light: #635347;
+      --border-tan: #cfc0a3;
+      --vermilion: #9e2a2b;      /* 고구려 벽화/삼족오 주홍색 */
+      --vermilion-dark: #7a1f20;
+      --gold: #b8860b;           /* 금색 포인트 */
+      --gold-bg: #fdf6e2;
+      --pine: #2d5a4c;           /* 정답/안정 녹색 */
+      --slate: #2b4c5e;          /* 부자 상속 청회색 */
+      --shadow: 0 8px 24px rgba(42, 34, 29, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-hanji);
+      background-image: radial-gradient(#dcd1bc 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    .serif {
+      font-family: "Batang", "Noto Serif KR", Georgia, serif;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 헤더 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 243, 232, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--border-tan);
+      box-shadow: 0 2px 10px rgba(42, 34, 29, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark));
+      color: #fffdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 19px;
+      box-shadow: 0 3px 8px rgba(158, 42, 43, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-tan);
+      background: var(--card-bg);
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+    }
+
+    .nav-btn.primary {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fff;
+    }
+
+    .nav-btn.primary:hover {
+      background: var(--vermilion-dark);
+      color: #fff;
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 공통 패널 */
+    .panel {
+      background: var(--card-bg);
+      border: 2px solid var(--border-tan);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(155deg, #fffdf8 0%, #f5ede0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stamp {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1.5px solid var(--vermilion);
+      color: var(--vermilion);
+      background: rgba(158, 42, 43, 0.06);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--ink-light);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* 모드 카드 */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+      text-align: left;
+    }
+
+    .mode-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--border-tan);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--vermilion);
+      box-shadow: 0 10px 20px rgba(42, 34, 29, 0.09);
+    }
+
+    .mode-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-red { background: rgba(158, 42, 43, 0.12); color: var(--vermilion); }
+    .pill-gold { background: rgba(184, 134, 11, 0.15); color: #8c6506; }
+    .pill-slate { background: rgba(43, 76, 94, 0.12); color: var(--slate); }
+    .pill-ink { background: rgba(42, 34, 29, 0.1); color: var(--ink); }
+
+    .mode-card h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .mode-card p {
+      font-size: 13.5px;
+      color: var(--ink-light);
+      margin-bottom: 18px;
+    }
+
+    /* 버튼 */
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-red { background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #916906); color: #fff; }
+    .btn-outline {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-tan);
+      color: var(--ink);
+      width: auto;
+      padding: 10px 18px;
+    }
+    .btn-outline:hover { border-color: var(--vermilion); color: var(--vermilion); }
+
+    /* 암기팁 섹션 */
+    .tip-bar {
+      margin-top: 20px;
+      background: var(--gold-bg);
+      border: 1.5px solid #e2ca8a;
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: left;
+    }
+
+    .tip-bar h4 {
+      color: var(--vermilion);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .tip-bar p {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* 퀴즈 화면 */
+    .quiz-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-hanji-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--vermilion), var(--gold));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-q-area {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+
+    .quiz-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .quiz-hint {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--bg-hanji);
+      border: 1px solid var(--border-tan);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--vermilion);
+      background: #fff9f2;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      border: 2px solid var(--pine);
+      background: rgba(45, 90, 76, 0.1);
+    }
+
+    .option-btn.wrong {
+      border: 2px solid var(--vermilion);
+      background: rgba(158, 42, 43, 0.1);
+    }
+
+    .opt-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .opt-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+      margin-top: 2px;
+    }
+
+    .opt-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-hanji);
+      color: var(--ink-light);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-badge { background: var(--pine); color: #fff; }
+    .option-btn.wrong .opt-badge { background: var(--vermilion); color: #fff; }
+
+    /* 즉시 해설 박스 */
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 5px solid var(--pine);
+      background: rgba(45, 90, 76, 0.08);
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--vermilion);
+      background: rgba(158, 42, 43, 0.08);
+    }
+
+    .feedback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--pine);
+    }
+
+    .feedback-box.wrong .feedback-title {
+      color: var(--vermilion);
+    }
+
+    .feedback-desc {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 결과 화면 */
+    .result-box {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 34px;
+      border-radius: 16px;
+      background: var(--gold-bg);
+      border: 2px solid #e2ca8a;
+      margin: 16px 0;
+    }
+
+    .score-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--vermilion);
+      line-height: 1.1;
+    }
+
+    /* 계보 화면 */
+    .gen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--bg-hanji-dark);
+      margin-bottom: 14px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--bg-hanji);
+      border: 1.5px solid var(--border-tan);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .genealogy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .king-card {
+      background: linear-gradient(145deg, #fffdf8, #f4ece0);
+      border: 1.5px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .king-card:hover {
+      border-color: var(--vermilion);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(42, 34, 29, 0.1);
+    }
+
+    .king-card.taebong {
+      background: linear-gradient(145deg, #fff8e8, #f3e4bf);
+      border: 2px solid var(--gold);
+    }
+
+    .king-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .order-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fffdf8;
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .king-card.taebong .order-tag {
+      background: var(--vermilion);
+    }
+
+    .king-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .king-reign {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .king-kw {
+      font-size: 12px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #e3d6be;
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+
+    /* 668~901 연결 배너 */
+    .bridge-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #3b2a24, #2a1e1a);
+      color: #fffdf8;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .bridge-banner h3 {
+      font-size: 17px;
+      color: #f3c869;
+      margin-bottom: 4px;
+    }
+
+    .bridge-banner p {
+      font-size: 13px;
+      color: rgba(255, 253, 248, 0.88);
+    }
+
+    /* 핵심 5인 요약 */
+    .top5-section {
+      margin-top: 20px;
+    }
+
+    .top5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .top5-card {
+      background: var(--gold-bg);
+      border: 1.5px solid #e2ca8a;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .top5-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--vermilion);
+      margin-bottom: 3px;
+    }
+
+    .top5-name {
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .top5-desc {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(26, 20, 16, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-tan);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-hanji);
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-right: 32px;
+    }
+
+    .modal-order {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--vermilion);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .modal-info {
+      background: var(--bg-hanji);
+      border: 1px solid #e3d6be;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .info-label {
+      width: 68px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    footer {
+      border-top: 1.5px solid var(--border-tan);
+      background: var(--bg-hanji-dark);
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    /* 반응형 */
+    @media (max-width: 900px) {
+      .genealogy-grid { grid-template-columns: repeat(2, 1fr); }
+      .top5-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .hero h2 { font-size: 22px; }
+      .mode-grid, .options-grid, .genealogy-grid { grid-template-columns: 1fr; }
+      .top5-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <header>
+    <div class="header-inner">
+      <button class="brand" onclick="showScreen('home')">
+        <div class="brand-mark serif">高</div>
+        <div>
+          <div class="brand-title serif">고구려~후고구려 왕 마스터</div>
+          <div class="brand-sub">동명성왕(주몽)부터 보장왕, 후고구려 궁예까지</div>
+        </div>
+      </button>
+      <nav class="nav-group">
+        <button class="nav-btn primary" onclick="startGame('achievement')">게임 시작</button>
+        <button class="nav-btn" onclick="showScreen('genealogy')">전체 계보 보기</button>
+        <button class="nav-btn" onclick="showTipsModal()">쉬운 핵심 암기팁</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 홈 화면 -->
+    <section id="screen-home" class="fade-in">
+      <div class="panel hero">
+        <div class="stamp">BC 37 건국 · 668 멸망 · 901 후고구려(태봉)</div>
+        <h2 class="serif">주몽에서 광개토대왕, 그리고 궁예까지<br />쉽고 빠르게 끝내는 고구려사</h2>
+        <p>
+          복잡한 왕 이름을 외울 필요 없이 핵심 업적과 흐름만 콕콕!
+          간단한 퀴즈 10~12문제를 풀면 <strong>1대 동명성왕~28대 보장왕 + 후고구려 궁예</strong>까지의 계보가 한눈에 펼쳐집니다.
+        </p>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">
+                <span class="pill pill-red">모드 1 · 추천</span>
+                <span style="font-size:12px;color:var(--ink-light);font-weight:700;">12문제</span>
+              </div>
+              <h3 class="serif">왕 이름 & 업적 퀴즈</h3>
+              <p>주몽, 소수림왕, 광개토대왕, 장수왕, 영양왕, 보장왕, 궁예 등 핵심 왕들을 쉬운 키워드로 맞춰보세요.</p>
+            </div>
+            <button class="btn btn-red" onclick="startGame('achievement')">업적 퀴즈 시작하기</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">
+                <span class="pill pill-gold">모드 2 · 핵심</span>
+                <span style="font-size:12px;color:var(--ink-light);font-weight:700;">10문제</span>
+              </div>
+              <h3 class="serif">순서 맞추기</h3>
+              <p>‘소수림왕 → 광개토대왕 → 장수왕’처럼 헷갈리기 쉬운 전성기·주요 왕들의 흐름을 4지선다로 맞춰보세요.</p>
+            </div>
+            <button class="btn btn-gold" onclick="startGame('order')">순서 퀴즈 시작하기</button>
+          </div>
+        </div>
+
+        <div class="tip-bar">
+          <h4 class="serif">🔥 초간단 3초 흐름 요약</h4>
+          <p>
+            <strong>건국·기틀:</strong> 동명성왕(주몽) → 태조왕 → 고국천왕(진대법) →
+            <strong>전성기:</strong> 소수림왕(불교·율령) → 광개토대왕(영토) → 장수왕(평양 천도) →
+            <strong>후기·계승:</strong> 영양왕(살수대첩) → 보장왕(멸망) → <strong>궁예(후고구려)</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 화면 -->
+    <section id="screen-quiz" class="hidden fade-in">
+      <div class="quiz-wrap">
+        <div class="panel" style="padding:16px 20px;">
+          <div class="quiz-status">
+            <span id="quiz-mode-pill" class="pill pill-red">모드 1 · 왕 이름 & 업적 퀴즈</span>
+            <div>
+              문항 <span id="quiz-progress-text">1 / 12</span>
+              &nbsp;·&nbsp;
+              점수 <span id="quiz-score" style="color:var(--vermilion);">0</span>점
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="quiz-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="quiz-q-area">
+            <div id="quiz-sub" class="quiz-sub">고구려 전성기</div>
+            <h2 id="quiz-question" class="quiz-question serif">문제가 표시됩니다.</h2>
+            <div id="quiz-hint" class="quiz-hint hidden"></div>
+          </div>
+
+          <div id="quiz-options" class="options-grid"></div>
+
+          <div id="quiz-feedback" class="feedback-box hidden fade-in">
+            <div class="feedback-head">
+              <div id="feedback-title" class="feedback-title serif">O 정답입니다!</div>
+              <span id="feedback-reign" class="pill pill-ink">재위 391~412</span>
+            </div>
+            <p id="feedback-desc" class="feedback-desc"></p>
+            <div class="feedback-actions">
+              <button id="btn-next" class="btn btn-red" style="width:auto;padding:10px 20px;" onclick="nextQuestion()">다음 문제 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <button class="nav-btn" onclick="showScreen('home')">← 홈으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 결과 화면 -->
+    <section id="screen-result" class="hidden fade-in">
+      <div class="panel result-box">
+        <div class="stamp">학습 완료</div>
+        <h2 id="result-title" class="serif" style="font-size:26px;margin-bottom:6px;">훌륭합니다!</h2>
+        <div class="score-circle">
+          <span style="font-size:12px;color:var(--ink-light);font-weight:700;">최종 점수</span>
+          <span id="result-score" class="score-num serif">100점</span>
+          <span id="result-detail" style="font-size:13px;color:var(--ink-light);">12문제 중 10문제 정답</span>
+        </div>
+        <p id="result-msg" style="font-size:14.5px;color:var(--ink-light);margin-bottom:22px;">
+          이제 1대 동명성왕(주몽)부터 28대 보장왕, 그리고 901년 후고구려 궁예까지의 전체 계보를 한눈에 확인해 보세요.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-red" style="width:auto;padding:12px 24px;" onclick="showScreen('genealogy')">📜 전체 계보 한눈에 보기</button>
+          <button class="btn btn-outline" onclick="showScreen('home')">다른 모드 풀기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 전체 계보 한눈에 보기 화면 -->
+    <section id="screen-genealogy" class="hidden fade-in">
+      <div class="panel">
+        <div class="gen-header">
+          <div>
+            <span style="font-size:12px;font-weight:800;color:var(--vermilion);">BC 37 ~ AD 668 고구려 &amp; 901 후고구려(태봉)</span>
+            <h2 class="serif" style="font-size:24px;margin-top:2px;">고구려~후고구려 전체 계보 한눈에 보기</h2>
+            <p style="font-size:13px;color:var(--ink-light);margin-top:3px;">왕 카드를 클릭하면 <strong>쉬운 한 줄 업적</strong>과 <strong>부모/형제 관계</strong>를 볼 수 있습니다.</p>
+          </div>
+          <div class="legend">
+            <span class="pill pill-ink">★ 건국</span>
+            <span class="pill pill-slate">● 부자</span>
+            <span class="pill pill-gold">◆ 형제</span>
+            <span class="pill pill-red">▲ 방계</span>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-era="all" onclick="filterGenealogy('all')">전체 보기 (29명)</button>
+          <button class="filter-btn" data-era="early" onclick="filterGenealogy('early')">초기 (1~16대)</button>
+          <button class="filter-btn" data-era="peak" onclick="filterGenealogy('peak')">전성기 (17~21대)</button>
+          <button class="filter-btn" data-era="late" onclick="filterGenealogy('late')">후기·멸망 (22~28대)</button>
+          <button class="filter-btn" data-era="taebong" onclick="filterGenealogy('taebong')">후고구려/태봉</button>
+        </div>
+
+        <div id="genealogy-grid" class="genealogy-grid"></div>
+
+        <!-- 668 ~ 901 연결 흐름 -->
+        <div class="bridge-banner">
+          <div>
+            <h3 class="serif">668년 고구려 멸망 → 901년 후고구려(태봉) 건국</h3>
+            <p>
+              28대 보장왕 때 나당 연합군에 의해 고구려가 멸망한 뒤, 대조영의 발해(698)가 북쪽에서 고구려를 계승했고,
+              후삼국 시대에는 <strong>궁예(901)</strong>가 옛 고구려 영토를 기반으로 <strong>후고구려(태봉)</strong>를 세웠습니다.
+            </p>
+          </div>
+          <button class="btn btn-gold" style="width:auto;padding:10px 16px;" onclick="openKingModal(KINGS[28])">궁예 상세 보기</button>
+        </div>
+
+        <!-- 핵심 전성기 왕 5인 요약 -->
+        <div class="top5-section">
+          <h3 class="serif" style="font-size:18px;color:var(--vermilion);">⭐ 초보자 필수! 핵심 왕 5인 요약</h3>
+          <div class="top5-grid">
+            <div class="top5-card">
+              <div class="top5-num">17대 · 기틀 마련</div>
+              <div class="top5-name serif">소수림왕</div>
+              <div class="top5-desc">불교 공인 · 태학 설립 · 율령 반포</div>
+            </div>
+            <div class="top5-card">
+              <div class="top5-num">19대 · 정복 군주</div>
+              <div class="top5-name serif">광개토대왕</div>
+              <div class="top5-desc">영토 대확장 · 신라 지원(왜구 격퇴)</div>
+            </div>
+            <div class="top5-card">
+              <div class="top5-num">20대 · 최대 전성기</div>
+              <div class="top5-name serif">장수왕</div>
+              <div class="top5-desc">평양 천도 · 남진 정책 · 한성 함락</div>
+            </div>
+            <div class="top5-card">
+              <div class="top5-num">26대 · 외침 격퇴</div>
+              <div class="top5-name serif">영양왕</div>
+              <div class="top5-desc">수나라 침입 방어 · 살수대첩(을지문덕)</div>
+            </div>
+            <div class="top5-card">
+              <div class="top5-num">후고구려 · 계승</div>
+              <div class="top5-name serif">궁예</div>
+              <div class="top5-desc">901년 후고구려(태봉) 건국 · 철원 천도</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 왕 상세 모달 -->
+  <div id="king-modal" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'king-modal')">
+    <div class="modal-card fade-in">
+      <button class="modal-close" onclick="closeModal('king-modal')">✕</button>
+      <div class="modal-head">
+        <div id="m-order" class="modal-order serif">1대</div>
+        <div>
+          <div id="m-era" style="font-size:12px;font-weight:700;color:var(--gold);">고구려 초기</div>
+          <h3 id="m-name" class="serif" style="font-size:22px;font-weight:900;">동명성왕 (주몽)</h3>
+          <div id="m-reign" style="font-size:12px;color:var(--ink-light);">재위 BC 37 ~ BC 19</div>
+        </div>
+      </div>
+      <div class="modal-info">
+        <div class="info-row">
+          <span class="info-label">계승 관계</span>
+          <span id="m-succ">★ 건국</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">가족/혈연</span>
+          <span id="m-family">해모수·유화부인의 아들, 유리왕의 아버지</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="serif" style="font-size:14px;color:var(--vermilion);margin-bottom:4px;">쉬운 한 줄 업적</h4>
+        <p id="m-desc" style="font-size:14px;color:var(--ink);line-height:1.6;"></p>
+      </div>
+      <div style="margin-top:18px;text-align:right;">
+        <button class="btn btn-red" style="width:auto;padding:9px 20px;" onclick="closeModal('king-modal')">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 암기팁 모달 -->
+  <div id="tips-modal" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'tips-modal')">
+    <div class="modal-card fade-in">
+      <button class="modal-close" onclick="closeModal('tips-modal')">✕</button>
+      <h3 class="serif" style="font-size:20px;color:var(--vermilion);margin-bottom:12px;">💡 쉬운 핵심 암기팁</h3>
+      <div class="modal-info" style="gap:10px;">
+        <div><strong>1. 건국과 성장:</strong><br />동명성왕(주몽) → 유리왕(국내성 천도) → 태조왕(옥저 정복) → 고국천왕(진대법)</div>
+        <div><strong>2. 위기와 도약:</strong><br />미천왕(낙랑군 축출) → 고국원왕(근초고왕에 전사)</div>
+        <div><strong>3. 황금 트리오 (필수!):</strong><br /><strong>소수림왕</strong>(불교·태학·율령) → <strong>광개토대왕</strong>(영토 확장) → <strong>장수왕</strong>(평양 천도)</div>
+        <div><strong>4. 후기와 후고구려:</strong><br />영양왕(살수대첩) → 영류왕(연개소문 정변) → 보장왕(668 멸망) → <strong>궁예(901 후고구려)</strong></div>
+      </div>
+      <div style="text-align:right;">
+        <button class="btn btn-red" style="width:auto;padding:9px 20px;" onclick="closeModal('tips-modal')">알겠어요!</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    고구려~후고구려 왕 마스터 · 1대 동명성왕(BC 37)부터 후고구려 궁예(AD 901)까지
+  </footer>
+
+  <script>
+    // 고구려 1~28대 + 후고구려 궁예 데이터
+    const KINGS = [
+      { order: 1, tag: "1대", name: "동명성왕 (주몽)", reign: "BC 37~BC 19", era: "early", eraName: "고구려 초기", succType: "found", succLabel: "건국", family: "부여 출신, 유리왕의 아버지", kw: "졸본에서 고구려 건국", desc: "부여에서 내려와 압록강 지류 졸본에 도읍을 정하고 고구려를 세운 건국 시조입니다." },
+      { order: 2, tag: "2대", name: "유리왕", reign: "BC 19~AD 18", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "동명성왕의 아들", kw: "국내성 천도 · 황조가", desc: "도읍을 졸본에서 국내성으로 옮겼고, 우리나라 최고(最古)의 서정시 '황조가'를 지었습니다." },
+      { order: 3, tag: "3대", name: "대무신왕", reign: "18~44", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "유리왕의 3남", kw: "호동왕자 · 낙랑국 정복", desc: "부여를 공격해 세력을 키웠고, 호동왕자와 낙랑공주 이야기로 유명한 낙랑국을 정복했습니다." },
+      { order: 4, tag: "4대", name: "민중왕", reign: "44~48", era: "early", eraName: "고구려 초기", succType: "brother", succLabel: "형제", family: "대무신왕의 동생", kw: "백성 구휼 · 수렵", desc: "홍수로 어려움을 겪은 백성들을 돕고 무리한 전쟁 없이 나라를 안정시켰습니다." },
+      { order: 5, tag: "5대", name: "모본왕", reign: "48~53", era: "early", eraName: "고구려 초기", succType: "collateral", succLabel: "방계", family: "대무신왕의 장남(조카)", kw: "한나라 북변 공격", desc: "한나라의 북쪽 국경을 공격하며 기세를 올렸으나, 포악한 정치로 신하에게 시해되었습니다." },
+      { order: 6, tag: "6대", name: "태조왕", reign: "53~146", era: "early", eraName: "고구려 초기", succType: "collateral", succLabel: "방계", family: "유리왕의 손자", kw: "옥저 정복 · 고대국가 기틀", desc: "옥저를 정복하고 계루부 고씨의 왕위 세습을 확립하여 고구려 고대국가의 기틀을 다졌습니다." },
+      { order: 7, tag: "7대", name: "차대왕", reign: "146~165", era: "early", eraName: "고구려 초기", succType: "brother", succLabel: "형제", family: "태조왕의 동생", kw: "신하 명림답부의 정변", desc: "태조왕의 뒤를 이어 왕이 되었으나 엄격한 통치 끝에 명림답부에게 축출되었습니다." },
+      { order: 8, tag: "8대", name: "신대왕", reign: "165~179", era: "early", eraName: "고구려 초기", succType: "brother", succLabel: "형제", family: "태조왕·차대왕의 동생", kw: "명림답부 국상 임명", desc: "명림답부를 국상으로 삼고 한나라 침입을 막아내며 형제 상속에서 부자 상속으로 넘어가는 다리를 놓았습니다." },
+      { order: 9, tag: "9대", name: "고국천왕", reign: "179~197", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "신대왕의 2남", kw: "진대법 실시 · 을파소 등용", desc: "을파소를 국상으로 등용해 춘궁기에 곡식을 빌려주고 가을에 갚게 하는 '진대법'을 처음 실시했습니다." },
+      { order: 10, tag: "10대", name: "산상왕", reign: "197~227", era: "early", eraName: "고구려 초기", succType: "brother", succLabel: "형제", family: "고국천왕의 동생", kw: "형사취수제 · 환도성 축조", desc: "형인 고국천왕의 왕후 우씨와 혼인(형사취수제)해 왕위에 올랐으며 환도성으로 도읍을 정비했습니다." },
+      { order: 11, tag: "11대", name: "동천왕", reign: "227~248", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "산상왕의 아들", kw: "위나라 관구검 침입", desc: "위나라 장수 관구검의 침입으로 환도성이 함락되는 위기를 겪었으나 끝내 나라를 지켜냈습니다." },
+      { order: 12, tag: "12대", name: "중천왕", reign: "248~270", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "동천왕의 아들", kw: "위나라 재침입 격퇴", desc: "위나라의 침입을 양맥 골짜기에서 크게 물리치며 전후 복구와 국경 방어를 안정시켰습니다." },
+      { order: 13, tag: "13대", name: "서천왕", reign: "270~292", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "중천왕의 아들", kw: "숙신 복속 · 동생 반란 진압", desc: "동쪽의 숙신을 복속시키고 내부 반란을 진압해 왕권을 안정시켰습니다." },
+      { order: 14, tag: "14대", name: "봉상왕", reign: "292~300", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "서천왕의 아들", kw: "창조리 정변으로 폐위", desc: "무리한 궁궐 수리와 흉년 속 폭정으로 국상 창조리에 의해 폐위되었습니다." },
+      { order: 15, tag: "15대", name: "미천왕", reign: "300~331", era: "early", eraName: "고구려 초기", succType: "collateral", succLabel: "방계", family: "서천왕의 손자", kw: "낙랑군 축출 · 서안평 점령", desc: "어린 시절 소금 장수로 숨어 살다가 즉위해, 313년 한사군의 마지막 거점인 낙랑군을 축출했습니다." },
+      { order: 16, tag: "16대", name: "고국원왕", reign: "331~371", era: "early", eraName: "고구려 초기", succType: "father", succLabel: "부자", family: "미천왕의 아들", kw: "백제 근초고왕 침입 전사", desc: "전연의 침입과 백제 근초고왕의 평양성 공격을 겪다 전사하여 고구려 최대 위기를 맞았습니다." },
+      { order: 17, tag: "17대", name: "소수림왕", reign: "371~384", era: "peak", eraName: "고구려 전성기", succType: "father", succLabel: "부자", family: "고국원왕의 아들", kw: "불교 공인 · 태학 · 율령 반포", desc: "위기를 극복하기 위해 불교 공인(372), 태학 설립, 율령 반포(373)를 단행해 전성기의 기반을 닦았습니다." },
+      { order: 18, tag: "18대", name: "고국양왕", reign: "384~391", era: "peak", eraName: "고구려 전성기", succType: "brother", succLabel: "형제", family: "소수림왕의 동생", kw: "종묘 설립 · 요동 진출", desc: "소수림왕의 체제를 이어받아 백제와 후연에 맞서 싸우며 광개토대왕 정복 활동의 발판을 마련했습니다." },
+      { order: 19, tag: "19대", name: "광개토대왕", reign: "391~412", era: "peak", eraName: "고구려 전성기", succType: "father", succLabel: "부자", family: "고국양왕의 아들", kw: "영토 대확장 · 신라 왜구 격퇴", desc: "만주 벌판과 요동으로 영토를 크게 넓히고, 신라에 침입한 왜구를 격퇴하며 '영락' 연호를 사용했습니다." },
+      { order: 20, tag: "20대", name: "장수왕", reign: "412~491", era: "peak", eraName: "고구려 전성기", succType: "father", succLabel: "부자", family: "광개토대왕의 아들", kw: "평양 천도(427) · 한성 함락", desc: "수도를 평양으로 옮기고 남진 정책을 펼쳐 백제 한성을 함락했으며, 충주고구려비를 세운 최대 전성기 왕입니다." },
+      { order: 21, tag: "21대", name: "문자명왕", reign: "491~519", era: "peak", eraName: "고구려 전성기", succType: "collateral", succLabel: "방계", family: "장수왕의 손자", kw: "부여 복속 · 영토 정점", desc: "할아버지 장수왕의 뒤를 이어 부여를 완전히 복속시켜 고구려 영토가 역사상 가장 넓어졌습니다." },
+      { order: 22, tag: "22대", name: "안장왕", reign: "519~531", era: "late", eraName: "고구려 후기·멸망", succType: "father", succLabel: "부자", family: "문자명왕의 아들", kw: "남쪽 국경 안정", desc: "백제·신라와의 대립 속에서도 북위·양나라와 균형 외교를 펼치며 국경을 지켰습니다." },
+      { order: 23, tag: "23대", name: "안원왕", reign: "531~545", era: "late", eraName: "고구려 후기·멸망", succType: "brother", succLabel: "형제", family: "안장왕의 동생", kw: "귀족 간 왕위 계승 갈등", desc: "재위 말기 왕비 가문들 사이의 권력 다툼이 커지며 고구려 내부가 조금씩 흔들리기 시작했습니다." },
+      { order: 24, tag: "24대", name: "양원왕", reign: "545~559", era: "late", eraName: "고구려 후기·멸망", succType: "father", succLabel: "부자", family: "안원왕의 아들", kw: "한강 유역 상실", desc: "내부 귀족 갈등 속에 신라와 백제의 연합 공격을 받아 한강 유역을 빼앗겼습니다." },
+      { order: 25, tag: "25대", name: "평원왕", reign: "559~590", era: "late", eraName: "고구려 후기·멸망", succType: "father", succLabel: "부자", family: "양원왕의 아들", kw: "평강공주와 바보 온달", desc: "'평강공주와 바보 온달' 이야기의 주인공 평강공주의 아버지로, 수나라의 통일에 대비했습니다." },
+      { order: 26, tag: "26대", name: "영양왕", reign: "590~618", era: "late", eraName: "고구려 후기·멸망", succType: "father", succLabel: "부자", family: "평원왕의 아들", kw: "살수대첩(612) · 수나라 격퇴", desc: "수 양제의 대규모 침입을 을지문덕의 살수대첩으로 크게 물리치며 고구려의 저력을 보여주었습니다." },
+      { order: 27, tag: "27대", name: "영류왕", reign: "618~642", era: "late", eraName: "고구려 후기·멸망", succType: "brother", succLabel: "형제", family: "영양왕의 이복동생", kw: "천리장성 축조 · 연개소문 정변", desc: "당나라와 화친을 맺고 천리장성을 쌓았으나, 강경파 연개소문이 일으킨 정변으로 시해되었습니다." },
+      { order: 28, tag: "28대", name: "보장왕", reign: "642~668", era: "late", eraName: "고구려 후기·멸망", succType: "collateral", succLabel: "방계", family: "영류왕의 조카", kw: "안시성 싸움 · 668년 멸망", desc: "연개소문과 함께 당 태종의 안시성 침입을 막아냈으나, 나당 연합군의 공격으로 668년 고구려가 멸망했습니다." },
+      { order: 29, tag: "후고구려", name: "궁예 (태봉)", reign: "901~918", era: "taebong", eraName: "후고구려 (태봉)", succType: "found", succLabel: "건국", family: "신라 왕실 출신으로 전해짐", kw: "후고구려(태봉) 건국 · 철원 천도", desc: "668년 고구려 멸망 이후 901년 옛 고구려 땅을 기반으로 후고구려(나중에 태봉)를 세우고 철원으로 천도했습니다. 이후 왕건이 고려를 건국합니다." }
+    ];
+
+    // 모드 1: 업적 & 키워드 퀴즈 (12문제)
+    const ACHIEVEMENT_QUIZ = [
+      { order: 1, q: "부여에서 내려와 졸본에서 고구려를 세운 1대 건국 시조는?" },
+      { order: 2, q: "졸본에서 국내성으로 도읍을 옮기고 '황조가'를 지은 2대 왕은?" },
+      { order: 6, q: "옥저를 정복하고 고구려 고대국가의 기틀을 다진 6대 왕은?" },
+      { order: 9, q: "을파소를 등용해 백성에게 곡식을 빌려주는 '진대법'을 실시한 왕은?" },
+      { order: 15, q: "313년 한사군의 마지막 거점인 낙랑군을 축출한 15대 왕은?" },
+      { order: 16, q: "백제 근초고왕의 평양성 공격을 막다가 전사한 16대 왕은?" },
+      { order: 17, q: "불교 공인, 태학 설립, 율령 반포로 전성기의 기틀을 닦은 왕은?" },
+      { order: 19, q: "만주·요동으로 영토를 넓히고 신라에 침입한 왜구를 격퇴한 왕은?" },
+      { order: 20, q: "427년 평양으로 천도하고 남진 정책으로 최대 전성기를 이끈 왕은?" },
+      { order: 26, q: "을지문덕의 '살수대첩'으로 수나라의 침입을 물리친 26대 왕은?" },
+      { order: 28, q: "안시성 싸움을 치렀으나 668년 나당 연합군에 의해 멸망할 때의 마지막 왕은?" },
+      { order: 29, q: "901년 옛 고구려 땅을 기반으로 후고구려(태봉)를 세우고 철원으로 천도한 인물은?" }
+    ];
+
+    // 모드 2: 순서 맞추기 (10문제)
+    const ORDER_QUIZ = [
+      { target: 2, hint: "1대 동명성왕 → [ ? ] → 3대 대무신왕" },
+      { target: 9, hint: "6대 태조왕 → ... → 8대 신대왕 → [ ? ] (진대법)" },
+      { target: 15, hint: "[ ? ] (낙랑군 축출) → 16대 고국원왕" },
+      { target: 17, hint: "16대 고국원왕 → [ ? ] (불교·태학·율령) → 18대 고국양왕" },
+      { target: 19, hint: "17대 소수림왕 → 18대 고국양왕 → [ ? ] (영토 확장)" },
+      { target: 20, hint: "19대 광개토대왕 → [ ? ] (평양 천도) → 21대 문자명왕" },
+      { target: 21, hint: "19대 광개토대왕 → 20대 장수왕 → [ ? ] (영토 정점)" },
+      { target: 26, hint: "25대 평원왕 → [ ? ] (살수대첩) → 27대 영류왕" },
+      { target: 28, hint: "26대 영양왕 → 27대 영류왕 → [ ? ] (668 멸망)" },
+      { target: 29, hint: "28대 보장왕 (668 멸망) → [ ? ] (901 후고구려 건국)" }
+    ];
+
+    let mode = 'achievement';
+    let questions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let locked = false;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showScreen(id) {
+      ['home', 'quiz', 'result', 'genealogy'].forEach(s => {
+        document.getElementById(`screen-${s}`).classList.add('hidden');
+      });
+      document.getElementById(`screen-${id}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'genealogy') renderGenealogy('all');
+    }
+
+    function buildOptions(correctKing) {
+      const pool = KINGS.filter(k => k.order !== correctKing.order);
+      // 헷갈리기 쉬운 핵심 왕 위주로 보기 구성
+      const picks = shuffle(pool).slice(0, 3);
+      return shuffle([correctKing, ...picks]);
+    }
+
+    function startGame(selectedMode) {
+      mode = selectedMode;
+      currentIdx = 0;
+      score = 0;
+      locked = false;
+
+      const pill = document.getElementById('quiz-mode-pill');
+      if (mode === 'achievement') {
+        pill.textContent = '모드 1 · 왕 이름 & 업적 퀴즈';
+        pill.className = 'pill pill-red';
+        questions = shuffle(ACHIEVEMENT_QUIZ).map(item => {
+          const correct = KINGS.find(k => k.order === item.order);
+          return {
+            sub: `${correct.eraName} · 핵심 키워드`,
+            question: item.q,
+            hint: `힌트: ${correct.tag} · 재위 ${correct.reign}`,
+            correct,
+            options: buildOptions(correct)
+          };
+        });
+      } else {
+        pill.textContent = '모드 2 · 순서 맞추기';
+        pill.className = 'pill pill-gold';
+        questions = ORDER_QUIZ.map(item => {
+          const correct = KINGS.find(k => k.order === item.target);
+          return {
+            sub: `왕위 흐름 맞추기 · ${correct.eraName}`,
+            question: `다음 흐름의 빈칸 [ ? ]에 들어갈 왕은 누구일까요?`,
+            hint: item.hint,
+            correct,
+            options: buildOptions(correct)
+          };
+        });
+      }
+
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const q = questions[currentIdx];
+      const total = questions.length;
+
+      document.getElementById('quiz-progress-text').textContent = `${currentIdx + 1} / ${total}`;
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      document.getElementById('quiz-sub').textContent = q.sub;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const hintEl = document.getElementById('quiz-hint');
+      hintEl.textContent = q.hint;
+      hintEl.classList.remove('hidden');
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const optWrap = document.getElementById('quiz-options');
+      optWrap.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <div>
+            <div class="opt-name serif">${opt.name}</div>
+            <div class="opt-sub">${opt.tag} · ${opt.eraName}</div>
+          </div>
+          <span class="opt-badge">선택</span>
+        `;
+        btn.onclick = () => checkAnswer(opt, btn);
+        optWrap.appendChild(btn);
+      });
+
+      document.getElementById('btn-next').textContent =
+        currentIdx === total - 1 ? '결과 & 전체 계보 보기 →' : '다음 문제 →';
+    }
+
+    function checkAnswer(selected, clickedBtn) {
+      if (locked) return;
+      locked = true;
+
+      const q = questions[currentIdx];
+      const isRight = selected.order === q.correct.order;
+
+      document.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        const name = b.querySelector('.opt-name').textContent;
+        if (name === q.correct.name) {
+          b.classList.add('correct');
+          b.querySelector('.opt-badge').textContent = '정답';
+        }
+      });
+
+      if (!isRight) {
+        clickedBtn.classList.add('wrong');
+        clickedBtn.querySelector('.opt-badge').textContent = '오답';
+      } else {
+        score += 10;
+        document.getElementById('quiz-score').textContent = score;
+      }
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden', 'wrong');
+      if (!isRight) fb.classList.add('wrong');
+
+      document.getElementById('feedback-title').textContent = isRight
+        ? `O 정답입니다! ${q.correct.name}`
+        : `X 아쉽습니다! 정답은 ${q.correct.name}`;
+      document.getElementById('feedback-reign').textContent = `${q.correct.tag} · 재위 ${q.correct.reign}`;
+      document.getElementById('feedback-desc').textContent = q.correct.desc;
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        const total = questions.length;
+        const max = total * 10;
+        const correctCnt = score / 10;
+        document.getElementById('result-score').textContent = `${score} / ${max}점`;
+        document.getElementById('result-detail').textContent = `${total}문제 중 ${correctCnt}문제 정답`;
+        document.getElementById('result-title').textContent =
+          correctCnt >= total - 1 ? '대단해요! 고구려사 마스터!' :
+          correctCnt >= Math.ceil(total * 0.6) ? '아주 잘하셨습니다!' : '좋은 시작입니다!';
+        showScreen('result');
+      }
+    }
+
+    function getBadge(type) {
+      if (type === 'found') return { sym: '★', cls: 'pill-ink' };
+      if (type === 'father') return { sym: '●', cls: 'pill-slate' };
+      if (type === 'brother') return { sym: '◆', cls: 'pill-gold' };
+      return { sym: '▲', cls: 'pill-red' };
+    }
+
+    function filterGenealogy(era) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.era === era);
+      });
+      renderGenealogy(era);
+    }
+
+    function renderGenealogy(era) {
+      const grid = document.getElementById('genealogy-grid');
+      grid.innerHTML = '';
+      const list = era === 'all' ? KINGS : KINGS.filter(k => k.era === era);
+
+      list.forEach(k => {
+        const b = getBadge(k.succType);
+        const card = document.createElement('button');
+        card.className = `king-card ${k.era === 'taebong' ? 'taebong' : ''}`;
+        card.onclick = () => openKingModal(k);
+        card.innerHTML = `
+          <div class="king-top">
+            <div>
+              <span class="order-tag">${k.tag}</span>
+              <span class="king-name serif">${k.name}</span>
+            </div>
+            <span class="pill ${b.cls}" style="font-size:10.5px;padding:2px 7px;flex-shrink:0;">${b.sym} ${k.succLabel}</span>
+          </div>
+          <div class="king-reign">재위 ${k.reign} · ${k.eraName}</div>
+          <div class="king-kw">${k.kw}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openKingModal(k) {
+      const b = getBadge(k.succType);
+      document.getElementById('m-order').textContent = k.tag;
+      document.getElementById('m-era').textContent = k.eraName;
+      document.getElementById('m-name').textContent = k.name;
+      document.getElementById('m-reign').textContent = `재위 ${k.reign}`;
+      document.getElementById('m-succ').textContent = `${b.sym} ${k.succLabel}`;
+      document.getElementById('m-family').textContent = k.family;
+      document.getElementById('m-desc').textContent = k.desc;
+      document.getElementById('king-modal').classList.remove('hidden');
+    }
+
+    function showTipsModal() {
+      document.getElementById('tips-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function closeBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal('king-modal');
+        closeModal('tips-modal');
+      }
+    });
+  </script>
+</body>
+</html>

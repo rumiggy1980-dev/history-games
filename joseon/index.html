@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>조선왕조 27대 왕 마스터 | 태조부터 광복까지</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif KR"', 'serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            hanji: '#F7F1E3',
+            hanjiDark: '#ECE2CC',
+            ink: '#2C241E',
+            inkLight: '#5C4D42',
+            dancheongRed: '#A62B2B',
+            dancheongBlue: '#1D4E5F',
+            dancheongGold: '#B8860B',
+            dancheongGreen: '#2E5E4E',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F1E3;
+      color: #2C241E;
+      background-image:
+        radial-gradient(#D9CEB8 0.7px, transparent 0.7px),
+        radial-gradient(#E6DCC8 0.7px, #F7F1E3 0.7px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .traditional-border {
+      border: 2px solid #C8B89A;
+      box-shadow: 0 8px 24px rgba(44, 36, 30, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .traditional-card {
+      background: linear-gradient(145deg, #FFFDF8 0%, #F4ECE0 100%);
+      border: 1.5px solid #D1C1A5;
+      transition: all 0.2s ease;
+    }
+
+    .traditional-card:hover {
+      border-color: #A62B2B;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(44, 36, 30, 0.12);
+    }
+
+    .stamp-badge {
+      border: 1.5px solid #A62B2B;
+      color: #A62B2B;
+      background-color: rgba(166, 43, 43, 0.06);
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #A62B2B 0%, #861F1F 100%);
+      color: #FFFDF8;
+      box-shadow: 0 4px 12px rgba(166, 43, 43, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #1D4E5F 0%, #143947 100%);
+      color: #FFFDF8;
+      box-shadow: 0 4px 12px rgba(29, 78, 95, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #B8860B 0%, #966B07 100%);
+      color: #FFFDF8;
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 계보 연결선 느낌 */
+    .genealogy-connector {
+      position: relative;
+    }
+    .genealogy-connector::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -14px;
+      width: 2px;
+      height: 14px;
+      background-color: #C8B89A;
+      transform: translateX(-50%);
+    }
+    @media (min-width: 768px) {
+      .genealogy-connector::after {
+        display: none;
+      }
+    }
+
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #ECE2CC; }
+    ::-webkit-scrollbar-thumb { background: #B8A382; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8F7B5C; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 헤더 -->
+  <header class="sticky top-0 z-40 bg-[#F7F1E3]/95 backdrop-blur border-b-2 border-[#D1C1A5] shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button onclick="showScreen('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-lg bg-dancheongRed text-hanji flex items-center justify-center font-serif font-black text-lg shadow-sm group-hover:scale-105 transition">
+          朝
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-base sm:text-xl text-ink leading-tight">조선왕조 27대 왕 마스터</h1>
+          <p class="text-[11px] sm:text-xs text-inkLight">태조 이성계부터 1945년 광복까지</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button onclick="showScreen('genealogy')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-dancheongBlue text-dancheongBlue hover:bg-dancheongBlue hover:text-white transition">
+          전체 계보 보기
+        </button>
+        <button onclick="showScreen('home')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-[#C8B89A] text-ink hover:bg-[#ECE2CC] transition">
+          홈
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- 1. 홈 화면 -->
+    <section id="screen-home" class="fade-in space-y-6">
+      <div class="traditional-border rounded-2xl bg-gradient-to-br from-[#FFFDF8] via-[#F7F0E2] to-[#EFE5D1] p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="inline-block stamp-badge px-3 py-1 rounded text-xs sm:text-sm font-bold tracking-widest mb-4">
+          1392 건국 · 1897 대한제국 · 1945 광복
+        </div>
+        <h2 class="font-serif font-black text-2xl sm:text-4xl text-ink mb-3 leading-snug">
+          태정태세문단세, 직접 풀고<br class="sm:hidden" /> 한눈에 완성하는 조선사
+        </h2>
+        <p class="text-sm sm:text-base text-inkLight max-w-2xl mx-auto leading-relaxed">
+          조선 27대 왕의 순서, 대표 업적, 왕위 계승 관계를 퀴즈로 익혀보세요.<br />
+          게임을 마치면 <strong class="text-dancheongRed">태조부터 순종, 그리고 1945년 대한독립 만세해방</strong>까지의 전체 계보가 한눈에 펼쳐집니다.
+        </p>
+
+        <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+          <!-- 모드 1 -->
+          <div class="traditional-card rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-dancheongRed/10 text-dancheongRed">모드 1</span>
+                <span class="text-xs text-inkLight">10문제</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-ink mb-1.5">왕 순서 맞추기</h3>
+              <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+                ‘태정태세문단세~’ 흐름 속에서 빈칸이나 다음 왕을 4지선다로 맞추며 순서를 완벽히 외워보세요.
+              </p>
+            </div>
+            <button onclick="startGame('order')" class="mt-5 w-full btn-primary py-2.5 rounded-lg text-sm font-bold">
+              순서 퀴즈 시작
+            </button>
+          </div>
+
+          <!-- 모드 2 -->
+          <div class="traditional-card rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-dancheongBlue/10 text-dancheongBlue">모드 2</span>
+                <span class="text-xs text-inkLight">12문제</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-ink mb-1.5">업적 & 키워드 퀴즈</h3>
+              <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+                훈민정음, 경국대전, 임진왜란, 탕평책, 수원화성, 대한제국 선포 등 핵심 업적으로 왕을 맞춰보세요.
+              </p>
+            </div>
+            <button onclick="startGame('achievement')" class="mt-5 w-full btn-secondary py-2.5 rounded-lg text-sm font-bold">
+              업적 퀴즈 시작
+            </button>
+          </div>
+
+          <!-- 모드 3 -->
+          <div class="traditional-card rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-dancheongGold/15 text-dancheongGold">모드 3</span>
+                <span class="text-xs text-inkLight">27문제 마라톤</span>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-ink mb-1.5">전체 도전 (연대기)</h3>
+              <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+                1대 태조부터 27대 순종까지 순서대로 가볍게 훑으며 핵심 퀴즈를 풀고 광복(1945)으로 마무리하세요.
+              </p>
+            </div>
+            <button onclick="startGame('marathon')" class="mt-5 w-full btn-gold py-2.5 rounded-lg text-sm font-bold">
+              27대 마라톤 도전
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="showScreen('genealogy')" class="px-5 py-2.5 rounded-lg bg-[#FFFDF8] border-2 border-[#C8B89A] hover:border-dancheongBlue text-ink font-semibold text-sm transition">
+            📜 전체 계보 먼저 한눈에 보기
+          </button>
+        </div>
+      </div>
+
+      <!-- 태정태세문단세 미리보기 카드 -->
+      <div class="traditional-border rounded-xl bg-[#FFFDF8] p-5">
+        <h3 class="font-serif font-bold text-base text-dancheongRed mb-2 flex items-center gap-2">
+          <span>🎵</span> 외우기 노래 구절
+        </h3>
+        <p class="font-serif text-sm sm:text-base text-ink tracking-wide leading-relaxed bg-hanji/70 p-3 rounded-lg border border-[#E2D6BE]">
+          태·정·태·세·문·단·세 / 예·성·연·중·인·명·선 / 광·인·효·현·숙·경·영 / 정·순·헌·철·고·순 → <span class="text-dancheongRed font-bold">1945 광복!</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 화면 -->
+    <section id="screen-quiz" class="hidden fade-in max-w-3xl mx-auto space-y-5">
+      <!-- 상단 진행 상태 -->
+      <div class="traditional-border rounded-xl bg-[#FFFDF8] p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs sm:text-sm">
+          <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-full font-bold bg-dancheongRed/10 text-dancheongRed">왕 순서 맞추기</span>
+          <div class="flex items-center gap-4 font-semibold">
+            <span class="text-inkLight">문항 <strong id="quiz-progress-text" class="text-ink">1 / 10</strong></span>
+            <span class="text-dancheongBlue">점수 <strong id="quiz-score">0</strong></span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-[#E6DAC2] rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-dancheongRed via-dancheongGold to-dancheongBlue transition-all duration-300" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- 문제 카드 -->
+      <div class="traditional-border rounded-2xl bg-[#FFFDF8] p-5 sm:p-8 space-y-6">
+        <div class="space-y-2 text-center">
+          <div id="quiz-sublabel" class="text-xs sm:text-sm font-semibold text-dancheongBlue tracking-wide">조선 초기 · 왕위 계승 순서</div>
+          <h2 id="quiz-question" class="font-serif font-bold text-xl sm:text-2xl text-ink leading-snug">
+            문제 텍스트가 여기에 표시됩니다.
+          </h2>
+          <div id="quiz-hint-box" class="hidden mt-3 inline-block bg-hanji border border-[#D8C9AE] rounded-lg px-4 py-2 text-xs sm:text-sm font-serif text-ink"></div>
+        </div>
+
+        <!-- 보기 버튼 4개 -->
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- JS로 동적 생성 -->
+        </div>
+
+        <!-- 즉시 해설 영역 -->
+        <div id="quiz-feedback" class="hidden rounded-xl p-4 border-l-4 space-y-2 fade-in">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 id="feedback-title" class="font-serif font-bold text-base sm:text-lg">정답입니다!</h3>
+            <span id="feedback-reign" class="text-xs font-semibold px-2.5 py-0.5 rounded bg-white/80 border border-[#D1C1A5]">재위 1418~1450</span>
+          </div>
+          <p id="feedback-desc" class="text-xs sm:text-sm leading-relaxed text-ink"></p>
+          <div class="pt-2 flex justify-end">
+            <button id="btn-next-question" onclick="nextQuestion()" class="btn-primary px-5 py-2 rounded-lg text-sm font-bold">
+              다음 문제 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button onclick="showScreen('home')" class="text-xs sm:text-sm text-inkLight hover:text-dancheongRed underline">
+          게임 중단하고 홈으로 돌아가기
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 결과 요약 화면 (완료 후 전체 계보로 자연스럽게 이어짐) -->
+    <section id="screen-result" class="hidden fade-in max-w-2xl mx-auto">
+      <div class="traditional-border rounded-2xl bg-gradient-to-b from-[#FFFDF8] to-[#F3EADF] p-6 sm:p-10 text-center space-y-5">
+        <div class="inline-block stamp-badge px-3 py-1 rounded text-xs font-bold tracking-widest">
+          도전 완료
+        </div>
+        <h2 id="result-title" class="font-serif font-black text-2xl sm:text-3xl text-ink">
+          역사 탐험을 마쳤습니다!
+        </h2>
+        <div class="py-4 px-6 rounded-xl bg-white/80 border border-[#D8C9AE] inline-flex flex-col items-center">
+          <span class="text-xs text-inkLight mb-1">최종 점수</span>
+          <span id="result-score" class="font-serif font-black text-4xl text-dancheongRed">100점</span>
+          <span id="result-detail" class="text-xs sm:text-sm text-inkLight mt-1">10문제 중 10문제 정답</span>
+        </div>
+        <p id="result-message" class="text-sm sm:text-base text-inkLight leading-relaxed">
+          훌륭합니다! 이제 태조 이성계부터 1945년 광복까지의 전체 계보를 한눈에 확인해 보세요.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="showScreen('genealogy')" class="btn-primary px-6 py-3 rounded-xl text-sm font-bold shadow-md">
+            📜 전체 계보 한눈에 보기
+          </button>
+          <button onclick="showScreen('home')" class="px-5 py-3 rounded-xl text-sm font-bold bg-[#FFFDF8] border-2 border-[#C8B89A] text-ink hover:bg-[#ECE2CC] transition">
+            다른 모드 도전하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 전체 계보 한눈에 보기 화면 -->
+    <section id="screen-genealogy" class="hidden fade-in space-y-6">
+      <div class="traditional-border rounded-2xl bg-[#FFFDF8] p-5 sm:p-7 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#E2D6BE] pb-4">
+          <div>
+            <span class="text-xs font-bold text-dancheongRed tracking-widest">조선왕조 519년 & 근현대사 마무리</span>
+            <h2 class="font-serif font-black text-2xl sm:text-3xl text-ink mt-1">
+              태조~순종 전체 계보 & 광복 연표
+            </h2>
+            <p class="text-xs sm:text-sm text-inkLight mt-1">
+              각 왕의 카드를 클릭하면 <strong>상세 업적</strong>과 <strong>부모/자식 계승 관계</strong>를 자세히 볼 수 있습니다.
+            </p>
+          </div>
+          <!-- 범례 -->
+          <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+            <span class="px-2 py-1 rounded bg-dancheongBlue/10 text-dancheongBlue border border-dancheongBlue/20">● 부자 상속</span>
+            <span class="px-2 py-1 rounded bg-dancheongGold/15 text-dancheongGold border border-dancheongGold/30">◆ 형제 상속</span>
+            <span class="px-2 py-1 rounded bg-dancheongRed/10 text-dancheongRed border border-dancheongRed/20">▲ 방계·반정 계승</span>
+          </div>
+        </div>
+
+        <!-- 시대별 필터 버튼 -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterGenealogy('all')" data-filter="all" class="gen-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-ink text-white">전체 (27대)</button>
+          <button onclick="filterGenealogy('early')" data-filter="early" class="gen-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hanji text-ink border border-[#D1C1A5]">조선 전기 (태조~명종)</button>
+          <button onclick="filterGenealogy('mid')" data-filter="mid" class="gen-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hanji text-ink border border-[#D1C1A5]">조선 중기 (선조~경종)</button>
+          <button onclick="filterGenealogy('late')" data-filter="late" class="gen-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hanji text-ink border border-[#D1C1A5]">조선 후기 (영조~철종)</button>
+          <button onclick="filterGenealogy('empire')" data-filter="empire" class="gen-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hanji text-ink border border-[#D1C1A5]">개항기·대한제국 (고종~순종)</button>
+        </div>
+
+        <!-- 계보 카드 그리드 -->
+        <div id="genealogy-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
+          <!-- JS로 27대 왕 카드 생성 -->
+        </div>
+      </div>
+
+      <!-- 순종 이후 1910 ~ 1945 광복 마무리 연표 -->
+      <div class="traditional-border rounded-2xl bg-gradient-to-br from-[#1D4E5F] to-[#133540] text-[#FFFDF8] p-5 sm:p-8 space-y-5">
+        <div class="text-center space-y-1">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-widest">대한제국 이후 · 독립의 여정</span>
+          <h3 class="font-serif font-black text-xl sm:text-2xl">1910년 경술국치에서 1945년 8·15 광복까지</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-4 space-y-1.5">
+            <div class="text-amber-300 font-serif font-bold text-lg">1910년 8월 29일</div>
+            <div class="font-bold text-sm">경술국치 (국권 피탈)</div>
+            <p class="text-xs text-white/85 leading-relaxed">
+              일제의 강압적인 한일 병합 조약으로 조선과 대한제국의 국권을 빼앗기고 일제 강점기가 시작되었습니다.
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-4 space-y-1.5">
+            <div class="text-amber-300 font-serif font-bold text-lg">1919년 3월 1일</div>
+            <div class="font-bold text-sm">3·1 만세운동 & 임시정부 수립</div>
+            <p class="text-xs text-white/85 leading-relaxed">
+              “대한독립 만세!”의 함성이 전국에 울려 퍼졌고, 이를 계기로 상하이에 대한민국 임시정부가 수립되었습니다.
+            </p>
+          </div>
+          <div class="bg-amber-400/20 backdrop-blur border border-amber-300/60 rounded-xl p-4 space-y-1.5">
+            <div class="text-amber-300 font-serif font-bold text-lg">1945년 8월 15일</div>
+            <div class="font-bold text-sm">8·15 광복 (대한독립 만세!)</div>
+            <p class="text-xs text-white/95 leading-relaxed">
+              35년간의 일제 강점기를 끝내고 마침내 빛을 되찾은 날! 수많은 독립운동가의 희생으로 해방을 맞이했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 암기 힌트 -->
+      <div class="traditional-border rounded-xl bg-[#FFFDF8] p-5 space-y-2 text-center">
+        <h3 class="font-serif font-bold text-base text-dancheongRed">💡 조선왕조 27대 왕 순서 외우기 (태정태세문단세)</h3>
+        <p class="font-serif text-sm sm:text-base text-ink leading-relaxed">
+          <strong>태</strong>(태조) <strong>정</strong>(정종) <strong>태</strong>(태종) <strong>세</strong>(세종) <strong>문</strong>(문종) <strong>단</strong>(단종) <strong>세</strong>(세조)<br class="sm:hidden" />
+          / <strong>예</strong>(예종) <strong>성</strong>(성종) <strong>연</strong>(연산군) <strong>중</strong>(중종) <strong>인</strong>(인종) <strong>명</strong>(명종) <strong>선</strong>(선조)<br />
+          <strong>광</strong>(광해군) <strong>인</strong>(인조) <strong>효</strong>(효종) <strong>현</strong>(현종) <strong>숙</strong>(숙종) <strong>경</strong>(경종) <strong>영</strong>(영조)<br class="sm:hidden" />
+          / <strong>정</strong>(정조) <strong>순</strong>(순조) <strong>헌</strong>(헌종) <strong>철</strong>(철종) <strong>고</strong>(고종) <strong>순</strong>(순종) → <strong class="text-dancheongBlue">1945 광복</strong>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 왕 상세 모달 -->
+  <div id="king-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-[#FFFDF8] border-2 border-[#C8B89A] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl fade-in relative">
+      <button onclick="closeKingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-hanji hover:bg-[#E2D6BE] text-ink font-bold flex items-center justify-center">
+        ✕
+      </button>
+      <div class="flex items-start gap-3 pr-8">
+        <div id="modal-order" class="w-12 h-12 rounded-xl bg-dancheongRed text-white font-serif font-black text-lg flex items-center justify-center shrink-0">
+          1대
+        </div>
+        <div>
+          <div id="modal-era-badge" class="text-[11px] font-bold text-dancheongBlue mb-0.5">조선 전기</div>
+          <h3 id="modal-title" class="font-serif font-black text-2xl text-ink">태조 (이성계)</h3>
+          <p id="modal-reign" class="text-xs text-inkLight">재위: 1392 ~ 1398</p>
+        </div>
+      </div>
+
+      <div class="bg-hanji/80 border border-[#E2D6BE] rounded-xl p-3.5 space-y-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-ink w-16 shrink-0">계승 유형</span>
+          <span id="modal-succession" class="px-2 py-0.5 rounded text-xs font-bold">창업</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-ink w-16 shrink-0">부모</span>
+          <span id="modal-parents" class="text-inkLight">환조 이자춘</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-ink w-16 shrink-0">후계</span>
+          <span id="modal-children" class="text-inkLight">정종, 태종</span>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <h4 class="font-serif font-bold text-sm text-dancheongRed">대표 업적 & 역사적 사건</h4>
+        <p id="modal-keyword" class="font-bold text-sm text-ink"></p>
+        <p id="modal-detail" class="text-xs sm:text-sm text-inkLight leading-relaxed"></p>
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeKingModal()" class="btn-secondary px-5 py-2 rounded-lg text-sm font-bold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="border-t border-[#D8C9AE] bg-[#EFE6D5] py-4 text-center text-xs text-inkLight">
+    조선왕조 27대 왕 마스터 · 태조 이성계(1392)부터 8·15 광복(1945)까지
+  </footer>
+
+  <script>
+    // 27대 왕 데이터
+    const KINGS = [
+      { order: 1, title: "태조", name: "이성계", reign: "1392~1398", era: "early", eraName: "조선 전기", successionType: "found", successionLabel: "조선 건국", relation: "창업 시조", parents: "환조 이자춘", children: "정종(2대), 태종(3대)", keyword: "위화도 회군 · 조선 건국 · 한양 천도", detail: "위화도 회군으로 고려의 실권을 장악한 뒤 1392년 조선을 건국하고, 수도를 한양(서울)으로 옮겨 새 왕조의 기틀을 마련했습니다." },
+      { order: 2, title: "정종", name: "이방과", reign: "1398~1400", era: "early", eraName: "조선 전기", successionType: "father", successionLabel: "부자 상속", relation: "태조의 2남", parents: "태조 이성계", children: "아우 태종에게 양위", keyword: "제1차 왕자의 난 · 개경 환도", detail: "제1차 왕자의 난 이후 왕위에 올라 잠시 개경으로 수도를 옮겼으나, 제2차 왕자의 난 뒤 동생 이방원(태종)에게 왕위를 물려주었습니다." },
+      { order: 3, title: "태종", name: "이방원", reign: "1400~1418", era: "early", eraName: "조선 전기", successionType: "brother", successionLabel: "형제 상속", relation: "태조의 5남", parents: "태조 이성계", children: "양녕·효령·세종(4대)", keyword: "사병 혁파 · 6조 직계제 · 호패법", detail: "왕권을 강력하게 다지기 위해 사병을 없애고 6조 직계제와 호패법을 실시했습니다. 신문고를 설치하고 한양으로 다시 천도했습니다." },
+      { order: 4, title: "세종", name: "이도", reign: "1418~1450", era: "early", eraName: "조선 전기", successionType: "father", successionLabel: "부자 상속", relation: "태종의 3남", parents: "태종 이방원", children: "문종(5대), 세조(7대)", keyword: "훈민정음 창제 · 집현전 · 과학 발전", detail: "우리 민족의 글자 훈민정음을 창제하고, 장영실 등과 측우기·자격루를 발명했습니다. 4군 6진 개척과 농사직설 편찬 등 찬란한 황금기를 이끌었습니다." },
+      { order: 5, title: "문종", name: "이향", reign: "1450~1452", era: "early", eraName: "조선 전기", successionType: "father", successionLabel: "부자 상속", relation: "세종의 1남", parents: "세종 이도", children: "단종(6대)", keyword: "고려사 완성 · 화차 개발", detail: "세종 말년에 대리청정을 하며 국정을 안정시켰고 『고려사』와 병서 『동국병감』을 편찬했으나 건강 악화로 일찍 세상을 떠났습니다." },
+      { order: 6, title: "단종", name: "이홍위", reign: "1452~1455", era: "early", eraName: "조선 전기", successionType: "father", successionLabel: "부자 상속", relation: "문종의 외아들", parents: "문종 이향", children: "후사 없음 (숙부 세조 즉위)", keyword: "계유정난 · 사육신 · 영월 유배", detail: "어린 나이에 즉위했으나 숙부 수양대군(세조)이 계유정난으로 권력을 잡고 왕위를 빼앗았습니다. 이후 영월로 유배되어 비극적 최후를 맞았습니다." },
+      { order: 7, title: "세조", name: "이유", reign: "1455~1468", era: "early", eraName: "조선 전기", successionType: "collateral", successionLabel: "방계 계승", relation: "세종의 2남 (단종의 숙부)", parents: "세종 이도", children: "덕종, 예종(8대)", keyword: "계유정난 · 직전법 · 경국대전 편찬 시작", detail: "집현전을 폐지하고 6조 직계제를 부활시켜 왕권을 강화했으며, 직전법을 실시하고 조선의 기본 법전인 『경국대전』 편찬을 시작했습니다." },
+      { order: 8, title: "예종", name: "이황", reign: "1468~1469", era: "early", eraName: "조선 전기", successionType: "father", successionLabel: "부자 상속", relation: "세조의 2남", parents: "세조 이유", children: "제안대군 (조카 성종 즉위)", keyword: "남이의 옥 · 경국대전 완성 직전", detail: "세조의 뒤를 이어 즉위했으나 남이의 옥사 등 혼란을 겪으며 재위 1년 2개월 만에 20세의 젊은 나이로 세상을 떠났습니다." },
+      { order: 9, title: "성종", name: "이혈", reign: "1469~1494", era: "early", eraName: "조선 전기", successionType: "collateral", successionLabel: "방계 계승", relation: "세조의 손자 (예종의 조카)", parents: "덕종 (추존)", children: "연산군(10대), 중종(11대)", keyword: "경국대전 완성 · 홍문관 설치", detail: "조선의 기본 법전 『경국대전』을 완성해 반포하고 홍문관을 설치해 유교 정치를 완성했습니다. 조선 전기 문물 제도의 정점을 이룬 왕입니다." },
+      { order: 10, title: "연산군", name: "이융", reign: "1494~1506", era: "early", eraName: "조선 전기", successionType: "father", successionLabel: "부자 상속", relation: "성종의 1남", parents: "성종 이혈", children: "폐위 후 후계 단절", keyword: "무오·갑자사화 · 중종반정", detail: "무오사화와 갑자사화로 수많은 사림을 탄압하고 폭정을 일삼다가 결국 신하들이 일으킨 중종반정으로 왕위에서 쫓겨났습니다." },
+      { order: 11, title: "중종", name: "이역", reign: "1506~1544", era: "early", eraName: "조선 전기", successionType: "brother", successionLabel: "형제 상속", relation: "성종의 2남 (연산군의 이복동생)", parents: "성종 이혈", children: "인종(12대), 명종(13대)", keyword: "중종반정 · 조광조 개혁 · 기묘사화", detail: "중종반정으로 즉위해 조광조를 등용하여 현량과 등 개혁을 시도했으나, 훈구파의 반발로 기묘사화가 일어나 개혁이 좌절되었습니다." },
+      { order: 12, title: "인종", name: "이호", reign: "1544~1545", era: "early", eraName: "조선 전기", successionType: "father", successionLabel: "부자 상속", relation: "중종의 1남", parents: "중종 이역", children: "후사 없음 (이복동생 명종 즉위)", keyword: "재위 8개월 · 효심 깊은 왕", detail: "성품이 어질고 효심이 깊어 사림의 기대를 모았으나, 재위 불과 8개월 만에 병으로 세상을 떠나 조선 왕 중 가장 짧은 재위 기간을 기록했습니다." },
+      { order: 13, title: "명종", name: "이환", reign: "1545~1567", era: "early", eraName: "조선 전기", successionType: "brother", successionLabel: "형제 상속", relation: "중종의 2남 (인종의 이복동생)", parents: "중종 이역", children: "후사 없음 (방계 선조 즉위)", keyword: "을사사화 · 문정왕후 수렴청정 · 임꺽정", detail: "어린 나이에 즉위해 어머니 문정왕후가 수렴청정을 했고, 을사사화와 외척 정치로 백성의 삶이 어려워져 임꺽정의 난이 일어났습니다." },
+      { order: 14, title: "선조", name: "이연", reign: "1567~1608", era: "mid", eraName: "조선 중기", successionType: "collateral", successionLabel: "방계 계승", relation: "중종의 손자 (명종의 조카)", parents: "덕흥대원군", children: "광해군(15대), 정원군", keyword: "임진왜란 · 동서 붕당 · 이순신", detail: "최초의 방계 출신 왕으로 사림이 집권해 붕당 정치가 시작되었습니다. 재위 중 임진왜란이 발발했으나 이순신과 의병의 활약으로 국난을 극복했습니다." },
+      { order: 15, title: "광해군", name: "이혼", reign: "1608~1623", era: "mid", eraName: "조선 중기", successionType: "father", successionLabel: "부자 상속", relation: "선조의 2남", parents: "선조 이연", children: "인조반정으로 폐위", keyword: "대동법 시행 · 중립 외교 · 동의보감", detail: "명과 후금 사이에서 실리적인 중립 외교를 펼치고 대동법과 동의보감을 편찬했으나, 폐모살제 논란 속에 인조반정으로 폐위되었습니다." },
+      { order: 16, title: "인조", name: "이종", reign: "1623~1649", era: "mid", eraName: "조선 중기", successionType: "collateral", successionLabel: "반정 계승", relation: "선조의 손자 (광해군의 조카)", parents: "원종 (추존)", children: "소현세자, 효종(17대)", keyword: "인조반정 · 정묘·병자호란 · 삼전도의 굴욕", detail: "친명배금 정책을 펴다가 정묘호란과 병자호란을 겪었고, 남한산성 항전 끝에 삼전도에서 청나라에 항복하는 아픔을 겪었습니다." },
+      { order: 17, title: "효종", name: "이호", reign: "1649~1659", era: "mid", eraName: "조선 중기", successionType: "father", successionLabel: "부자 상속", relation: "인조의 2남", parents: "인조 이종", children: "현종(18대)", keyword: "북벌 운동 · 나선 정벌 · 대동법 확대", detail: "청나라 볼모로 다녀온 뒤 병자호란의 치욕을 씻기 위해 북벌 운동을 추진하고, 청의 요청으로 러시아군을 격퇴하는 나선 정벌에 나섰습니다." },
+      { order: 18, title: "현종", name: "이연", reign: "1659~1674", era: "mid", eraName: "조선 중기", successionType: "father", successionLabel: "부자 상속", relation: "효종의 외아들", parents: "효종 이호", children: "숙종(19대)", keyword: "예송 논쟁 · 대동법 전라도 확대", detail: "서인과 남인이 왕실의 상례를 두고 벌인 두 차례의 예송 논쟁이 일어났으며, 호패법 재정비와 대동법 확대 등 민생 안정에도 힘썼습니다." },
+      { order: 19, title: "숙종", name: "이순", reign: "1674~1720", era: "mid", eraName: "조선 중기", successionType: "father", successionLabel: "부자 상속", relation: "현종의 외아들", parents: "현종 이연", children: "경종(20대), 영조(21대)", keyword: "환국 정치 · 상평통보 · 백두산정계비", detail: "붕당을 번갈아 집권시키는 환국 정치로 왕권을 강화했고, 상평통보를 전국에 유통하며 청과 백두산정계비를 세워 국경을 확인했습니다." },
+      { order: 20, title: "경종", name: "이윤", reign: "1720~1724", era: "mid", eraName: "조선 중기", successionType: "father", successionLabel: "부자 상속", relation: "숙종의 1남", parents: "숙종 이순", children: "후사 없음 (이복동생 영조 즉위)", keyword: "신임사화 · 탕평의 서막", detail: "어머니 장희빈의 죽음 등 아픈 배경 속에 즉위해 노론과 소론의 대립(신임사화)을 겪었으나, 이복동생 영조를 왕세제로 삼아 대를 이었습니다." },
+      { order: 21, title: "영조", name: "이금", reign: "1724~1776", era: "late", eraName: "조선 후기", successionType: "brother", successionLabel: "형제 상속", relation: "숙종의 4남 (경종의 이복동생)", parents: "숙종 이순", children: "사도세자 (손자 정조 즉위)", keyword: "탕평책 · 균역법 · 속대전", detail: "52년간 재위한 최장수 왕으로 탕평책을 펼쳐 붕당 갈등을 완화하고, 백성의 군포 부담을 절반으로 줄인 균역법을 시행했습니다." },
+      { order: 22, title: "정조", name: "이산", reign: "1776~1800", era: "late", eraName: "조선 후기", successionType: "collateral", successionLabel: "세손 계승", relation: "영조의 손자 (사도세자의 아들)", parents: "사도세자 (장조)", children: "순조(23대)", keyword: "규장각 · 수원 화성 · 신해통공", detail: "규장각을 설치해 인재를 키우고, 상인의 자유로운 활동을 돕는 신해통공을 단행했습니다. 신도시 수원 화성을 쌓아 조선 후기 르네상스를 열었습니다." },
+      { order: 23, title: "순조", name: "이공", reign: "1800~1834", era: "late", eraName: "조선 후기", successionType: "father", successionLabel: "부자 상속", relation: "정조의 2남", parents: "정조 이산", children: "효명세자 (손자 헌종 즉위)", keyword: "세도 정치 시작 · 홍경래의 난 · 공노비 해방", detail: "안동 김씨 등 외척 가문이 권력을 독점하는 세도 정치가 시작되었고, 농민의 저항인 홍경래의 난이 일어났습니다. 공노비를 해방하기도 했습니다." },
+      { order: 24, title: "헌종", name: "이환", reign: "1834~1849", era: "late", eraName: "조선 후기", successionType: "collateral", successionLabel: "세손 계승", relation: "순조의 손자 (효명세자의 아들)", parents: "효명세자 (문조)", children: "후사 없음 (방계 철종 즉위)", keyword: "8세 최연소 즉위 · 삼정의 문란 · 기해박해", detail: "8세의 어린 나이로 즉위해 조선 왕 중 최연소 기록을 세웠습니다. 세도 정치 속에서 삼정의 문란이 심화되고 서양 선박(이양선)이 자주 출몰했습니다." },
+      { order: 25, title: "철종", name: "이변", reign: "1849~1863", era: "late", eraName: "조선 후기", successionType: "collateral", successionLabel: "방계 계승", relation: "사도세자의 증손 (강화도령)", parents: "전계대원군", children: "후사 없음 (방계 고종 즉위)", keyword: "강화도령 · 임술농민봉기 · 동학 창시", detail: "강화도에서 농사짓다 왕위에 오른 ‘강화도령’입니다. 세도 정치와 삼정의 문란이 극에 달해 임술농민봉기가 일어났고, 최제우가 동학을 창시했습니다." },
+      { order: 26, title: "고종", name: "이형", reign: "1863~1907", era: "empire", eraName: "개항기·대한제국", successionType: "collateral", successionLabel: "방계 계승", relation: "영조의 현손 (흥선대원군의 아들)", parents: "흥선대원군", children: "순종(27대)", keyword: "개항 · 을미사변 · 대한제국 선포(1897)", detail: "흥선대원군의 개혁, 강화도 조약(개항), 갑오개혁, 을미사변 등 격변기를 겪었습니다. 1897년 대한제국을 선포해 초대 황제가 되었으나 일제에 강제 퇴위당했습니다." },
+      { order: 27, title: "순종", name: "이척", reign: "1907~1910", era: "empire", eraName: "개항기·대한제국", successionType: "father", successionLabel: "부자 상속", relation: "고종의 2남", parents: "고종 이형", children: "1910 경술국치 → 1945 광복", keyword: "대한제국 마지막 황제 · 1910 경술국치", detail: "대한제국의 마지막 황제로 즉위했으나 일제의 군대 해산과 강압 속에 1910년 8월 29일 경술국치로 국권을 빼앗겼습니다. 이후 1919년 3·1 만세운동과 1945년 8·15 광복으로 이어집니다." }
+    ];
+
+    // 업적 & 키워드 퀴즈용 핵심 문제 세트 (12문제)
+    const ACHIEVEMENT_QUESTIONS = [
+      { kingOrder: 1, clue: "위화도 회군으로 고려의 실권을 잡고 1392년 조선을 건국하여 한양으로 천도한 왕은?" },
+      { kingOrder: 3, clue: "사병을 혁파하고 6조 직계제와 호패법, 신문고를 실시하여 강력한 왕권을 다진 왕은?" },
+      { kingOrder: 4, clue: "훈민정음을 창제하고 집현전과 장영실 등과 함께 과학·문물 발전의 황금기를 이끈 왕은?" },
+      { kingOrder: 7, clue: "계유정난으로 권력을 잡은 뒤 직전법을 실시하고 『경국대전』 편찬을 시작한 왕은?" },
+      { kingOrder: 9, clue: "조선의 기본 법전 『경국대전』을 완성해 반포하고 홍문관을 설치해 유교 정치를 완성한 왕은?" },
+      { kingOrder: 14, clue: "최초의 방계 출신 왕으로 재위 중 임진왜란이 발발하여 이순신과 의병이 활약했던 시기의 왕은?" },
+      { kingOrder: 15, clue: "명과 후금 사이에서 실리적 중립 외교를 펼치고 대동법과 『동의보감』을 편찬한 왕은?" },
+      { kingOrder: 16, clue: "병자호란을 겪으며 남한산성에서 항전하다가 삼전도의 굴욕을 당한 왕은?" },
+      { kingOrder: 21, clue: "붕당의 폐해를 줄이려 탕평책을 펼치고 백성의 군포 부담을 줄인 균역법을 시행한 왕은?" },
+      { kingOrder: 22, clue: "규장각 설치, 신해통공, 신도시 수원 화성 축조로 조선 후기 르네상스를 연 왕은?" },
+      { kingOrder: 26, clue: "을미사변 등 격변기 속에 1897년 대한제국을 선포하고 초대 황제에 오른 인물은?" },
+      { kingOrder: 27, clue: "대한제국의 마지막 황제로, 1910년 경술국치로 국권을 빼앗기며 1945년 광복의 염원으로 이어진 인물은?" }
+    ];
+
+    // 상태 변수
+    let currentMode = 'order';
+    let quizList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    // 화면 전환
+    function showScreen(screenId) {
+      ['home', 'quiz', 'result', 'genealogy'].forEach(id => {
+        const el = document.getElementById(`screen-${id}`);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(`screen-${screenId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (screenId === 'genealogy') {
+        renderGenealogy('all');
+      }
+    }
+
+    // 배열 셔플
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 4지선다 보기 생성
+    function buildOptions(correctKing) {
+      const others = shuffle(KINGS.filter(k => k.order !== correctKing.order)).slice(0, 3);
+      return shuffle([correctKing, ...others]);
+    }
+
+    // 게임 시작
+    function startGame(mode) {
+      currentMode = mode;
+      currentIndex = 0;
+      score = 0;
+      answered = false;
+      quizList = [];
+
+      const badge = document.getElementById('quiz-mode-badge');
+
+      if (mode === 'order') {
+        badge.textContent = '모드 1 · 왕 순서 맞추기';
+        badge.className = 'px-2.5 py-1 rounded-full font-bold bg-dancheongRed/10 text-dancheongRed';
+        // 1~26번 중 10개 랜덤 선택 (다음 왕 맞추기)
+        const candidates = shuffle(KINGS.slice(0, 26)).slice(0, 10).sort((a, b) => a.order - b.order);
+        quizList = candidates.map(prevKing => {
+          const target = KINGS[prevKing.order]; // 다음 왕 (index는 0-based)
+          const prev2 = prevKing.order >= 2 ? KINGS[prevKing.order - 2].title + ' - ' : '';
+          return {
+            sublabel: `조선 ${prevKing.order}대 → ${target.order}대 순서`,
+            question: `다음 빈칸에 들어갈 ${target.order}대 왕(황제)은 누구일까요?`,
+            hint: `${prev2}${prevKing.title} → [ ? ]`,
+            correct: target,
+            options: buildOptions(target)
+          };
+        });
+      } else if (mode === 'achievement') {
+        badge.textContent = '모드 2 · 업적 & 키워드 퀴즈';
+        badge.className = 'px-2.5 py-1 rounded-full font-bold bg-dancheongBlue/10 text-dancheongBlue';
+        quizList = shuffle(ACHIEVEMENT_QUESTIONS).map(q => {
+          const target = KINGS.find(k => k.order === q.kingOrder);
+          return {
+            sublabel: `${target.eraName} · 핵심 업적 퀴즈`,
+            question: q.clue,
+            hint: `힌트: ${target.order}대 왕 · 재위 ${target.reign}`,
+            correct: target,
+            options: buildOptions(target)
+          };
+        });
+      } else {
+        badge.textContent = '모드 3 · 27대 연대기 마라톤';
+        badge.className = 'px-2.5 py-1 rounded-full font-bold bg-dancheongGold/15 text-dancheongGold';
+        quizList = KINGS.map(target => {
+          const prevText = target.order === 1
+            ? '1392년 고려를 무너뜨리고 조선을 세운 1대 왕은?'
+            : `${target.order - 1}대 ${KINGS[target.order - 2].title} 다음의 ${target.order}대 왕은?`;
+          return {
+            sublabel: `연대기 마라톤 (${target.order}/27) · ${target.eraName}`,
+            question: `${prevText}`,
+            hint: `키워드: ${target.keyword}`,
+            correct: target,
+            options: buildOptions(target)
+          };
+        });
+      }
+
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    // 현재 문제 렌더링
+    function renderQuestion() {
+      answered = false;
+      const q = quizList[currentIndex];
+      const total = quizList.length;
+
+      document.getElementById('quiz-progress-text').textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById('quiz-sublabel').textContent = q.sublabel;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const hintBox = document.getElementById('quiz-hint-box');
+      if (q.hint) {
+        hintBox.textContent = q.hint;
+        hintBox.classList.remove('hidden');
+      } else {
+        hintBox.classList.add('hidden');
+      }
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('hidden');
+
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn traditional-card rounded-xl p-4 text-left flex items-center justify-between gap-2 focus:outline-none';
+        btn.innerHTML = `
+          <div>
+            <div class="font-serif font-bold text-base sm:text-lg text-ink">${opt.title} <span class="text-xs font-sans font-normal text-inkLight">(${opt.name})</span></div>
+            <div class="text-[11px] text-inkLight mt-0.5">${opt.eraName}</div>
+          </div>
+          <span class="w-7 h-7 rounded-full border border-[#C8B89A] flex items-center justify-center text-xs font-bold text-inkLight shrink-0">선택</span>
+        `;
+        btn.onclick = () => selectAnswer(opt, btn);
+        optionsEl.appendChild(btn);
+      });
+
+      const nextBtn = document.getElementById('btn-next-question');
+      if (currentIndex === total - 1) {
+        nextBtn.textContent = currentMode === 'marathon' ? '광복 맞이하기 & 계보 보기 →' : '결과 & 전체 계보 보기 →';
+      } else {
+        nextBtn.textContent = '다음 문제 →';
+      }
+    }
+
+    // 정답 선택 처리
+    function selectAnswer(selected, clickedBtn) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizList[currentIndex];
+      const isCorrect = selected.order === q.correct.order;
+
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(b => {
+        b.disabled = true;
+        b.classList.remove('hover:border-dancheongRed');
+        const titleText = b.querySelector('.font-serif').childNodes[0].textContent.trim();
+        if (titleText === q.correct.title) {
+          b.className = 'option-btn rounded-xl p-4 text-left flex items-center justify-between gap-2 border-2 border-dancheongGreen bg-dancheongGreen/10';
+          b.querySelector('span:last-child').textContent = '정답';
+          b.querySelector('span:last-child').className = 'px-2 py-0.5 rounded-full bg-dancheongGreen text-white text-[11px] font-bold shrink-0';
+        }
+      });
+
+      if (!isCorrect) {
+        clickedBtn.className = 'option-btn rounded-xl p-4 text-left flex items-center justify-between gap-2 border-2 border-dancheongRed bg-dancheongRed/10';
+        clickedBtn.querySelector('span:last-child').textContent = '오답';
+        clickedBtn.querySelector('span:last-child').className = 'px-2 py-0.5 rounded-full bg-dancheongRed text-white text-[11px] font-bold shrink-0';
+      } else {
+        score += (currentMode === 'marathon' ? 4 : 10);
+        document.getElementById('quiz-score').textContent = score;
+      }
+
+      const feedback = document.getElementById('quiz-feedback');
+      const title = document.getElementById('feedback-title');
+      const reign = document.getElementById('feedback-reign');
+      const desc = document.getElementById('feedback-desc');
+
+      feedback.classList.remove('hidden', 'border-dancheongGreen', 'bg-dancheongGreen/10', 'border-dancheongRed', 'bg-dancheongRed/10');
+      if (isCorrect) {
+        feedback.classList.add('border-dancheongGreen', 'bg-dancheongGreen/10');
+        title.textContent = `정답입니다! ${q.correct.order}대 ${q.correct.title} (${q.correct.name})`;
+        title.className = 'font-serif font-bold text-base sm:text-lg text-dancheongGreen';
+      } else {
+        feedback.classList.add('border-dancheongRed', 'bg-dancheongRed/10');
+        title.textContent = `아쉽습니다! 정답은 ${q.correct.order}대 ${q.correct.title} (${q.correct.name})`;
+        title.className = 'font-serif font-bold text-base sm:text-lg text-dancheongRed';
+      }
+
+      reign.textContent = `재위 ${q.correct.reign} · ${q.correct.successionLabel}`;
+      desc.textContent = `${q.correct.keyword} — ${q.correct.detail}`;
+    }
+
+    // 다음 문제 또는 결과 화면
+    function nextQuestion() {
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    // 결과 화면 표시
+    function showResult() {
+      const total = quizList.length;
+      const pointPerQ = currentMode === 'marathon' ? 4 : 10;
+      const maxScore = total * pointPerQ;
+      const correctCount = Math.round(score / pointPerQ);
+      const ratio = correctCount / total;
+
+      document.getElementById('result-score').textContent = `${score} / ${maxScore}점`;
+      document.getElementById('result-detail').textContent = `${total}문제 중 ${correctCount}문제 정답`;
+
+      let title = '역사 탐험을 마쳤습니다!';
+      let msg = '태조 이성계부터 27대 순종, 그리고 1945년 8·15 광복까지의 흐름을 아래 전체 계보로 한눈에 복습해 보세요.';
+
+      if (ratio >= 0.9) {
+        title = '대단해요! 조선왕조 마스터 등급!';
+        msg = '왕의 순서와 핵심 업적을 완벽히 꿰뚫고 계십니다. 아래 전체 계보에서 부자·형제·방계 계승까지 한눈에 확인해 보세요!';
+      } else if (ratio >= 0.6) {
+        title = '훌륭한 실력입니다!';
+        msg = '조금만 더 복습하면 조선 27대 왕을 완전히 마스터할 수 있습니다. 전체 계보에서 헷갈렸던 왕을 눌러 살펴보세요!';
+      }
+
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-message').textContent = msg;
+
+      showScreen('result');
+    }
+
+    // 계보 필터링 및 렌더링
+    function getSuccessionBadgeClass(type) {
+      if (type === 'father') return 'bg-dancheongBlue/10 text-dancheongBlue border-dancheongBlue/25';
+      if (type === 'brother') return 'bg-dancheongGold/15 text-dancheongGold border-dancheongGold/30';
+      if (type === 'found') return 'bg-ink/10 text-ink border-ink/20';
+      return 'bg-dancheongRed/10 text-dancheongRed border-dancheongRed/25';
+    }
+
+    function getSuccessionSymbol(type) {
+      if (type === 'father') return '●';
+      if (type === 'brother') return '◆';
+      if (type === 'found') return '★';
+      return '▲';
+    }
+
+    function filterGenealogy(era) {
+      document.querySelectorAll('.gen-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === era) {
+          btn.className = 'gen-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-ink text-white';
+        } else {
+          btn.className = 'gen-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-hanji text-ink border border-[#D1C1A5]';
+        }
+      });
+      renderGenealogy(era);
+    }
+
+    function renderGenealogy(era = 'all') {
+      const grid = document.getElementById('genealogy-grid');
+      grid.innerHTML = '';
+
+      const list = era === 'all' ? KINGS : KINGS.filter(k => k.era === era);
+
+      list.forEach((king, idx) => {
+        const card = document.createElement('button');
+        card.className = `traditional-card rounded-xl p-4 text-left flex flex-col justify-between gap-2 focus:outline-none ${idx < list.length - 1 ? 'genealogy-connector' : ''}`;
+        card.onclick = () => openKingModal(king);
+
+        const badgeClass = getSuccessionBadgeClass(king.successionType);
+        const sym = getSuccessionSymbol(king.successionType);
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-ink text-hanji font-serif font-bold text-xs">${king.order}대</span>
+              <span class="font-serif font-black text-lg text-ink">${king.title}</span>
+              <span class="text-xs text-inkLight">(${king.name})</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${badgeClass}">
+              ${sym} ${king.successionLabel}
+            </span>
+          </div>
+          <div class="text-[11px] text-inkLight font-medium">
+            재위 ${king.reign} · ${king.relation}
+          </div>
+          <div class="text-xs text-ink font-medium bg-hanji/70 px-2.5 py-1.5 rounded-lg border border-[#E6DAC2] truncate">
+            ${king.keyword}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 상세 모달 열기/닫기
+    function openKingModal(king) {
+      document.getElementById('modal-order').textContent = `${king.order}대`;
+      document.getElementById('modal-era-badge').textContent = king.eraName;
+      document.getElementById('modal-title').textContent = `${king.title} (${king.name})`;
+      document.getElementById('modal-reign').textContent = `재위: ${king.reign} · ${king.relation}`;
+
+      const succ = document.getElementById('modal-succession');
+      succ.textContent = `${getSuccessionSymbol(king.successionType)} ${king.successionLabel}`;
+      succ.className = `px-2 py-0.5 rounded border text-xs font-bold ${getSuccessionBadgeClass(king.successionType)}`;
+
+      document.getElementById('modal-parents').textContent = king.parents;
+      document.getElementById('modal-children').textContent = king.children;
+      document.getElementById('modal-keyword').textContent = king.keyword;
+      document.getElementById('modal-detail').textContent = king.detail;
+
+      document.getElementById('king-modal').classList.remove('hidden');
+    }
+
+    function closeKingModal() {
+      document.getElementById('king-modal').classList.add('hidden');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'king-modal') {
+        closeKingModal();
+      }
+    }
+
+    // ESC 키로 모달 닫기
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeKingModal();
+    });
+  </script>
+</body>
+</html>

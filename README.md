@@ -1,0 +1,24 @@
+# history-games — 한국사 왕 마스터 역사 게임 시리즈
+
+직접 만든 한국사 왕 계보 퀴즈 웹 게임 시리즈입니다. GitHub Pages로 서비스합니다.
+
+| 편 | 게임 | 범위 | 주소 |
+|---|---|---|---|
+| 1탄 | 조선왕조 27대 왕 마스터 | 태조 ~ 광복 (27대) | https://rumiggy1980-dev.github.io/history-games/joseon/ |
+| 2탄 | 고구려~후고구려 왕 마스터 | 주몽 ~ 궁예 (29명) | https://rumiggy1980-dev.github.io/history-games/goguryeo/ |
+| 3탄 | 신라~통일신라 왕 마스터 | 혁거세 ~ 경순왕 (56대) | https://rumiggy1980-dev.github.io/history-games/silla/ |
+
+- 시리즈 허브: https://rumiggy1980-dev.github.io/history-games/
+- 각 게임은 외부 서버 없이 HTML 파일 하나로 동작하는 정적 웹 게임입니다.
+  - `joseon/index.html` — 1탄 (화면 스타일링에 Tailwind CDN·Google Fonts를 불러옵니다)
+  - `goguryeo/index.html` — 2탄 (자체 CSS 포함)
+  - `silla/index.html` — 3탄 (자체 CSS 포함)
+- 원본 파일: `work/역사게임-1탄/joseon-27-kings-master.html`, `work/역사게임-2탄/goguryeo-kings-master.html`, `work/역사게임-3탄/silla-kings-master.html`
+
+## 소개 글 · 쇼츠
+
+- 1탄 글: https://ryuayeon-ai.blogspot.com/2026/12/making-my-own-joseon-dynasty-27-kings.html · 쇼츠: https://www.youtube.com/shorts/E9dtw8ZpTDI
+- 2탄 글: https://ryuayeon-ai.blogspot.com/2026/12/making-my-own-goguryeo-to-later.html · 쇼츠: https://www.youtube.com/shorts/PW29aKCRYr8
+- 3탄 글: https://ryuayeon-ai.blogspot.com/2026/12/making-my-own-silla-to-unified-silla.html · 쇼츠: https://www.youtube.com/shorts/RbNxbst9pSE
+
+© 류아연 · 류아연의 냥이와 AI 작업실 (https://ryuayeon-ai.blogspot.com/)
