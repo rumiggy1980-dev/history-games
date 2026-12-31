@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>한국사 왕 마스터 — 역사 게임 시리즈 | 조선 · 고구려 · 백제 · 신라</title>
-<meta name="description" content="직접 만든 한국사 역사 게임 시리즈. 조선왕조 27대 왕 마스터, 고구려~후고구려 왕 마스터, 백제~후백제 왕 마스터, 신라~통일신라 왕 마스터를 웹에서 바로 플레이하세요." />
+<title>한국사 왕 마스터 — 역사 게임 시리즈 | 조선 · 고구려 · 신라 · 백제 · 가야</title>
+<meta name="description" content="직접 만든 한국사 역사 게임 시리즈. 조선왕조 27대 왕 마스터, 고구려~후고구려 왕 마스터, 신라~통일신라 왕 마스터, 백제~후백제 왕 마스터, 가야~대가야 왕 마스터를 웹에서 바로 플레이하세요." />
 <style>
   :root {
     --bg-hanji: #f7f3e8;
@@ -70,13 +70,14 @@
   }
   main {
     width: 100%;
-    max-width: 1240px;
+    max-width: 1380px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 18px;
   }
-  @media (max-width: 1040px) { main { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
-  @media (max-width: 600px) { main { grid-template-columns: 1fr; max-width: 560px; } }
+  @media (max-width: 1180px) { main { grid-template-columns: repeat(3, 1fr); max-width: 900px; } }
+  @media (max-width: 820px) { main { grid-template-columns: repeat(2, 1fr); max-width: 640px; } }
+  @media (max-width: 560px) { main { grid-template-columns: 1fr; max-width: 480px; } }
   a.card {
     position: relative;
     display: flex;
@@ -154,6 +155,7 @@
   .card-goguryeo { --accent: #9e2a2b; }
   .card-silla { --accent: var(--jade); }
   .card-baekje { --accent: #2c5f78; }
+  .card-gaya { --accent: #9a6a1b; }
   footer {
     margin-top: 30px;
     text-align: center;
@@ -168,7 +170,7 @@
 <header class="hero">
   <span class="seal">류아연의 역사 게임 시리즈</span>
   <h1>한국사 왕 마스터<span class="hanja">王 系譜 學習</span></h1>
-  <p class="lead">조선 · 고구려 · 백제 · 신라의 왕 계보를 퀴즈로 익히는 직접 만든 웹 게임 네 편입니다.<br />마음에 드는 작품을 골라 바로 플레이해 보세요!</p>
+  <p class="lead">조선 · 고구려 · 신라 · 백제 · 가야의 왕 계보를 퀴즈로 익히는 직접 만든 웹 게임 다섯 편입니다.<br />마음에 드는 작품을 골라 바로 플레이해 보세요!</p>
   <div class="divider"></div>
 </header>
 
@@ -221,6 +223,19 @@
       <li>시대 흐름 &amp; 순서 맞추기 (10문제)</li>
       <li>전체 계보 보기 (31대 + 후백제)</li>
       <li>핵심 6인 · 암기팁</li>
+    </ul>
+    <span class="play">게임 시작 ▶</span>
+  </a>
+
+  <a class="card card-gaya" href="./gaya/">
+    <div class="card-top"><span class="ep">5탄 · 가야</span><span class="count">14인</span></div>
+    <h2 class="era">가야~대가야 왕 마스터</h2>
+    <p class="sub">수로왕부터 도설지왕까지 · 금관가야→대가야</p>
+    <ul class="modes">
+      <li>왕 이름 &amp; 업적 퀴즈 (10문제)</li>
+      <li>시대 흐름 &amp; 순서 맞추기 (8문제)</li>
+      <li>전체 계보 보기 (14명)</li>
+      <li>핵심 5인 · 암기팁</li>
     </ul>
     <span class="play">게임 시작 ▶</span>
   </a>

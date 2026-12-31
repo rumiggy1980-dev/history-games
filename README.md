@@ -8,6 +8,7 @@
 | 2탄 | 고구려~후고구려 왕 마스터 | 주몽 ~ 궁예 (29명) | https://rumiggy1980-dev.github.io/history-games/goguryeo/ |
 | 3탄 | 신라~통일신라 왕 마스터 | 혁거세 ~ 경순왕 (56대) | https://rumiggy1980-dev.github.io/history-games/silla/ |
 | 4탄 | 백제~후백제 왕 마스터 | 온조왕 ~ 의자왕 (31대) + 후백제 견훤·신검 | https://rumiggy1980-dev.github.io/history-games/baekje/ |
+| 5탄 | 가야~대가야 왕 마스터 | 수로왕 ~ 구형왕 (금관가야 10대) + 대가야 핵심 4인 | https://rumiggy1980-dev.github.io/history-games/gaya/ |
 
 - 시리즈 허브: https://rumiggy1980-dev.github.io/history-games/
 - 각 게임은 외부 서버 없이 HTML 파일 하나로 동작하는 정적 웹 게임입니다.
@@ -15,7 +16,8 @@
   - `goguryeo/index.html` — 2탄 (자체 CSS 포함)
   - `silla/index.html` — 3탄 (자체 CSS 포함)
   - `baekje/index.html` — 4탄 (자체 CSS 포함)
-- 원본 파일: `work/역사게임-1탄/joseon-27-kings-master.html`, `work/역사게임-2탄/goguryeo-kings-master.html`, `work/역사게임-3탄/silla-kings-master.html`, `work/역사게임-4탄/baekje-kings-master.html`
+  - `gaya/index.html` — 5탄 (자체 CSS 포함)
+- 원본 파일: `work/역사게임-1탄/joseon-27-kings-master.html`, `work/역사게임-2탄/goguryeo-kings-master.html`, `work/역사게임-3탄/silla-kings-master.html`, `work/역사게임-4탄/baekje-kings-master.html`, `work/역사게임-5탄/gaya-kings-master.html`
 
 ## 소개 글 · 쇼츠
 
