@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고려 왕 마스터 (918~1392) | 태조 왕건부터 공양왕까지</title>
+  <style>
+    :root {
+      --bg-hanji: #f7f3e8;
+      --bg-hanji-dark: #ebe2cf;
+      --card-bg: #fffdf8;
+      --ink: #2b2623;
+      --ink-light: #62564e;
+      --border-tan: #d1c3aa;
+
+      /* 고려청자 비취색 · 왕실 황금색 · 강조 붉은색 */
+      --celadon: #3b7a75;
+      --celadon-dark: #2a5955;
+      --celadon-soft: #e9f3f2;
+
+      --gold: #c8962e;
+      --gold-dark: #9c721b;
+      --gold-soft: #fdf6e3;
+
+      --crimson: #9e3a32;
+      --crimson-dark: #782a24;
+      --crimson-soft: #faecea;
+
+      --shadow: 0 8px 24px rgba(43, 38, 35, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-hanji);
+      background-image: radial-gradient(#dcd0b8 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    .serif {
+      font-family: "Batang", "Noto Serif KR", Georgia, serif;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 상단 헤더 및 탭 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 243, 232, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--border-tan);
+      box-shadow: 0 2px 10px rgba(43, 38, 35, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--celadon), var(--celadon-dark));
+      color: #fffdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 3px 10px rgba(59, 122, 117, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-tan);
+      background: var(--card-bg);
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--celadon);
+      color: var(--celadon);
+    }
+
+    .tab-btn.active {
+      background: var(--celadon);
+      border-color: var(--celadon);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(59, 122, 117, 0.25);
+    }
+
+    /* 메인 영역 */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 2px solid var(--border-tan);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+    }
+
+    /* 홈 / 게임 시작 */
+    .hero {
+      text-align: center;
+      background: linear-gradient(155deg, #fffdf8 0%, #f4ede0 100%);
+    }
+
+    .stamp {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1.5px solid var(--celadon);
+      color: var(--celadon-dark);
+      background: var(--celadon-soft);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--ink-light);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+      text-align: left;
+    }
+
+    .mode-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--border-tan);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--celadon);
+      box-shadow: 0 10px 22px rgba(43, 38, 35, 0.09);
+    }
+
+    .mode-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .pill-celadon { background: var(--celadon-soft); color: var(--celadon-dark); }
+    .pill-gold { background: rgba(200, 150, 46, 0.16); color: #8c620f; }
+    .pill-crimson { background: var(--crimson-soft); color: var(--crimson); }
+    .pill-ink { background: rgba(43, 38, 35, 0.09); color: var(--ink); }
+
+    .mode-card h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .mode-card p {
+      font-size: 13.5px;
+      color: var(--ink-light);
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-celadon { background: linear-gradient(135deg, var(--celadon), var(--celadon-dark)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; }
+    .btn-crimson { background: linear-gradient(135deg, var(--crimson), var(--crimson-dark)); color: #fff; }
+    .btn-outline {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-tan);
+      color: var(--ink);
+      width: auto;
+      padding: 10px 18px;
+    }
+    .btn-outline:hover { border-color: var(--celadon); color: var(--celadon); }
+
+    .quick-flow {
+      margin-top: 22px;
+      background: var(--gold-soft);
+      border: 1.5px solid #e4cb90;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .quick-flow strong {
+      color: var(--gold-dark);
+    }
+
+    /* 퀴즈 화면 */
+    .quiz-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-hanji-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--celadon), var(--gold));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-q-area {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+
+    .quiz-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--celadon);
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .quiz-hint {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid #e4cb90;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--celadon);
+      background: var(--celadon-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      border: 2px solid var(--celadon);
+      background: var(--celadon-soft);
+    }
+
+    .option-btn.wrong {
+      border: 2px solid var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .opt-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .opt-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+      margin-top: 2px;
+    }
+
+    .opt-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-hanji);
+      color: var(--ink-light);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-badge { background: var(--celadon); color: #fff; }
+    .option-btn.wrong .opt-badge { background: var(--crimson); color: #fff; }
+
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 5px solid var(--celadon);
+      background: var(--celadon-soft);
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+
+    .feedback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--celadon-dark);
+    }
+
+    .feedback-box.wrong .feedback-title {
+      color: var(--crimson);
+    }
+
+    .feedback-desc {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 결과 화면 */
+    .result-box {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 36px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 2px solid #e4cb90;
+      margin: 16px 0;
+    }
+
+    .score-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--celadon-dark);
+      line-height: 1.1;
+    }
+
+    /* 전체 계보 보기 */
+    .gen-header {
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--bg-hanji-dark);
+      margin-bottom: 16px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--bg-hanji);
+      border: 1.5px solid var(--border-tan);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .era-section {
+      margin-bottom: 28px;
+    }
+
+    .era-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .era-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      border-left: 5px solid var(--celadon);
+      background: var(--celadon-soft);
+      color: var(--celadon-dark);
+    }
+
+    .era-title-bar.gold {
+      border-left-color: var(--gold);
+      background: var(--gold-soft);
+      color: #7d5910;
+    }
+
+    .era-title-bar.crimson {
+      border-left-color: var(--crimson);
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .genealogy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .king-card {
+      background: linear-gradient(145deg, #fffdf8, #f4ece0);
+      border: 1.5px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .king-card:hover {
+      border-color: var(--celadon);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(43, 38, 35, 0.1);
+    }
+
+    .king-card.highlight {
+      border-color: var(--celadon);
+      background: linear-gradient(145deg, #f8fcfc, #eaf3f2);
+    }
+
+    .king-card.yuan {
+      border-color: #d9c2a8;
+      background: linear-gradient(145deg, #fffaf5, #f5ebe0);
+    }
+
+    .king-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .order-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--ink);
+      color: #fffdf8;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .king-card.highlight .order-tag {
+      background: var(--celadon);
+    }
+
+    .kw-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(200, 150, 46, 0.18);
+      color: #7d5910;
+      flex-shrink: 0;
+    }
+
+    .kw-badge.celadon { background: rgba(59, 122, 117, 0.16); color: var(--celadon-dark); }
+    .kw-badge.crimson { background: rgba(158, 58, 50, 0.14); color: var(--crimson); }
+
+    .king-name {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .king-reign {
+      font-size: 11.5px;
+      color: var(--ink-light);
+    }
+
+    /* 암기팁 탭 */
+    .tips-block {
+      margin-bottom: 26px;
+    }
+
+    .tips-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .tips-block h3 {
+      font-size: 19px;
+      color: var(--celadon-dark);
+      margin-bottom: 12px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .tl-card {
+      background: var(--celadon-soft);
+      border: 1.5px solid #b9d4d2;
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .tl-card.gold { background: var(--gold-soft); border-color: #e4cb90; }
+    .tl-card.crimson { background: var(--crimson-soft); border-color: #dfbbb8; }
+
+    .tl-step {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--celadon-dark);
+      margin-bottom: 3px;
+    }
+    .tl-card.gold .tl-step { color: var(--gold-dark); }
+    .tl-card.crimson .tl-step { color: var(--crimson); }
+
+    .tl-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .tl-desc {
+      font-size: 12px;
+      color: var(--ink-light);
+      line-height: 1.4;
+    }
+
+    .top6-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .top6-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--border-tan);
+      border-top: 4px solid var(--celadon);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .top6-card h4 {
+      font-size: 16px;
+      margin: 5px 0 6px;
+      color: var(--ink);
+    }
+
+    .top6-card p {
+      font-size: 13px;
+      color: var(--ink-light);
+    }
+
+    .trivia-box {
+      background: linear-gradient(135deg, #fff6e6, #f7ecd6);
+      border: 1.5px solid #e2c588;
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .trivia-box h4 {
+      color: var(--gold-dark);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(30, 24, 20, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-tan);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-hanji);
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-right: 32px;
+    }
+
+    .modal-order {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--celadon), var(--celadon-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .modal-info {
+      background: var(--bg-hanji);
+      border: 1px solid #e1d5be;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .info-label {
+      width: 72px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    footer {
+      border-top: 1.5px solid var(--border-tan);
+      background: var(--bg-hanji-dark);
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    /* 반응형 */
+    @media (max-width: 960px) {
+      .genealogy-grid { grid-template-columns: repeat(3, 1fr); }
+      .timeline-grid { grid-template-columns: repeat(3, 1fr); }
+      .top6-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .hero h2 { font-size: 22px; }
+      .mode-grid, .options-grid { grid-template-columns: 1fr; }
+      .genealogy-grid, .timeline-grid { grid-template-columns: repeat(2, 1fr); }
+      .top6-grid { grid-template-columns: 1fr; }
+      .panel { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 & 3개 탭 -->
+  <header>
+    <div class="header-inner">
+      <button class="brand" onclick="switchTab('home')">
+        <div class="brand-mark serif">麗</div>
+        <div>
+          <div class="brand-title serif">고려 왕 마스터 (918~1392)</div>
+          <div class="brand-sub">태조 왕건부터 공양왕까지, 34대 왕과 핵심 역사를 쉽고 간단하게!</div>
+        </div>
+      </button>
+      <nav class="nav-tabs" aria-label="주요 메뉴">
+        <button id="tab-home" class="tab-btn active" onclick="switchTab('home')">게임 시작</button>
+        <button id="tab-genealogy" class="tab-btn" onclick="switchTab('genealogy')">전체 계보 보기</button>
+        <button id="tab-tips" class="tab-btn" onclick="switchTab('tips')">쉬운 핵심 암기팁</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 게임 시작 (홈) -->
+    <section id="screen-home" class="fade-in">
+      <div class="panel hero">
+        <div class="stamp">918 건국 · 1170 무신정변 · 1270 원 간섭기 · 1392 공양왕</div>
+        <h2 class="serif">태조 왕건에서 광종, 공민왕, 공양왕까지<br />쉽고 간단하게 끝내는 고려사 474년</h2>
+        <p>
+          후삼국 통일부터 문벌귀족, 무신집권기, 원 간섭기, 반원자주 개혁까지!
+          핵심 왕만 콕 집은 4지선다 퀴즈를 풀고 <strong>34대 전체 계보</strong>를 한눈에 확인해 보세요.
+        </p>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">
+                <span class="pill pill-celadon">모드 1 · 핵심 인물</span>
+                <span style="font-size:12px;color:var(--ink-light);font-weight:700;">12문제</span>
+              </div>
+              <h3 class="serif">왕 이름 & 업적 퀴즈</h3>
+              <p>태조, 광종, 성종, 현종, 문종, 숙종, 의종, 명종, 고종, 충렬왕, 공민왕, 공양왕 등 핵심 왕의 업적을 맞춰보세요.</p>
+            </div>
+            <button class="btn btn-celadon" onclick="startGame('achievement')">업적 퀴즈 시작하기</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">
+                <span class="pill pill-gold">모드 2 · 큰 흐름</span>
+                <span style="font-size:12px;color:var(--ink-light);font-weight:700;">10문제</span>
+              </div>
+              <h3 class="serif">시대 흐름 & 순서 맞추기</h3>
+              <p>고려 초기 → 문벌귀족기 → 무신집권기 → 원 간섭기 → 반원자주·말기 흐름과 왕들의 선후관계를 쉽게 익혀보세요.</p>
+            </div>
+            <button class="btn btn-gold" onclick="startGame('order')">순서 퀴즈 시작하기</button>
+          </div>
+        </div>
+
+        <div class="quick-flow">
+          <strong>한눈에 보는 고려 5단계:</strong>
+          초기·기틀(태조·광종·성종) → 문벌귀족·외침 극복(현종·문종·숙종·의종) → 무신집권·대몽항쟁(명종·고종) → 원 간섭기(충렬왕~충정왕) → 반원자주·말기(공민왕~공양왕)
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 화면 -->
+    <section id="screen-quiz" class="hidden fade-in">
+      <div class="quiz-wrap">
+        <div class="panel" style="padding:16px 20px;">
+          <div class="quiz-status">
+            <span id="quiz-mode-pill" class="pill pill-celadon">왕 이름 & 업적 퀴즈</span>
+            <div>
+              문항 <span id="quiz-progress-text">1 / 12</span>
+              &nbsp;·&nbsp;
+              점수 <span id="quiz-score" style="color:var(--celadon-dark);">0</span>점
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="quiz-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="quiz-q-area">
+            <div id="quiz-sub" class="quiz-sub">고려 핵심 업적</div>
+            <h2 id="quiz-question" class="quiz-question serif">문제 내용이 표시됩니다.</h2>
+            <div id="quiz-hint" class="quiz-hint hidden"></div>
+          </div>
+
+          <div id="quiz-options" class="options-grid"></div>
+
+          <div id="quiz-feedback" class="feedback-box hidden fade-in">
+            <div class="feedback-head">
+              <div id="feedback-title" class="feedback-title serif">O 정답입니다!</div>
+              <span id="feedback-meta" class="pill pill-ink">재위</span>
+            </div>
+            <p id="feedback-desc" class="feedback-desc"></p>
+            <div class="feedback-actions">
+              <button id="btn-next" class="btn btn-celadon" style="width:auto;padding:10px 20px;" onclick="nextQuestion()">다음 문제 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <button class="btn btn-outline" onclick="switchTab('home')">← 모드 선택으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 게임 종료 화면 -->
+    <section id="screen-result" class="hidden fade-in">
+      <div class="panel result-box">
+        <div class="stamp">도전 완료</div>
+        <h2 id="result-title" class="serif" style="font-size:26px;margin-bottom:6px;">훌륭합니다!</h2>
+        <div class="score-circle">
+          <span style="font-size:12px;color:var(--ink-light);font-weight:700;">최종 점수</span>
+          <span id="result-score" class="score-num serif">120 / 120점</span>
+          <span id="result-detail" style="font-size:13px;color:var(--ink-light);">12문제 중 12문제 정답</span>
+        </div>
+        <p id="result-msg" style="font-size:14.5px;color:var(--ink-light);margin-bottom:22px;">
+          이제 1대 태조 왕건부터 34대 공양왕까지의 전체 계보를 한눈에 확인하며 복습해 보세요.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-gold" style="width:auto;padding:12px 24px;" onclick="startGame(currentMode)">다시 풀기</button>
+          <button class="btn btn-celadon" style="width:auto;padding:12px 24px;" onclick="switchTab('genealogy')">전체 계보 한눈에 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 전체 계보 보기 (1~34대) -->
+    <section id="screen-genealogy" class="hidden fade-in">
+      <div class="panel">
+        <div class="gen-header">
+          <span style="font-size:12px;font-weight:800;color:var(--celadon);">918 ~ 1392 고려 34대 전체</span>
+          <h2 class="serif" style="font-size:24px;margin-top:2px;">고려 왕 전체 계보 한눈에 보기</h2>
+          <p style="font-size:13px;color:var(--ink-light);margin-top:3px;">
+            카드를 클릭하면 <strong>왕호, 휘(이름), 재위 기간, 가족/계승 관계, 쉬운 핵심 업적</strong>을 볼 수 있습니다.
+          </p>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all" onclick="filterGenealogy('all')">전체 (34대)</button>
+          <button class="filter-btn" data-filter="early" onclick="filterGenealogy('early')">초기·기틀 (1~7대)</button>
+          <button class="filter-btn" data-filter="noble" onclick="filterGenealogy('noble')">문벌귀족기 (8~18대)</button>
+          <button class="filter-btn" data-filter="military" onclick="filterGenealogy('military')">무신·대몽 (19~24대)</button>
+          <button class="filter-btn" data-filter="yuan" onclick="filterGenealogy('yuan')">원 간섭기 (25~30대)</button>
+          <button class="filter-btn" data-filter="late" onclick="filterGenealogy('late')">반원자주·말기 (31~34대)</button>
+        </div>
+
+        <div id="genealogy-container"></div>
+      </div>
+    </section>
+
+    <!-- 5. 쉬운 핵심 암기팁 -->
+    <section id="screen-tips" class="hidden fade-in">
+      <div class="panel">
+        <div style="margin-bottom:22px;border-bottom:1.5px solid var(--bg-hanji-dark);padding-bottom:14px;">
+          <span style="font-size:12px;font-weight:800;color:var(--crimson);">초보자용 한 장 요약</span>
+          <h2 class="serif" style="font-size:25px;margin-top:2px;">고려사 쉬운 핵심 암기팁</h2>
+          <p style="font-size:13.5px;color:var(--ink-light);margin-top:4px;">34명의 왕을 다 외우지 않아도 5단계 시대 흐름과 핵심 6인만 기억하면 끝!</p>
+        </div>
+
+        <!-- 5단계 연표 -->
+        <div class="tips-block">
+          <h3 class="serif">1. 고려 5단계 시대 흐름 한눈에 보기</h3>
+          <div class="timeline-grid">
+            <div class="tl-card">
+              <div class="tl-step">1단계 (1~7대)</div>
+              <div class="tl-title serif">태조~성종 기틀</div>
+              <div class="tl-desc">건국·후삼국 통일, 노비안검법·과거제, 12목 설치</div>
+            </div>
+            <div class="tl-card gold">
+              <div class="tl-step">2단계 (8~18대)</div>
+              <div class="tl-title serif">문벌귀족기</div>
+              <div class="tl-desc">거란·여진 외침 극복, 문종 전성기, 이자겸·묘청의 난</div>
+            </div>
+            <div class="tl-card crimson">
+              <div class="tl-step">3단계 (19~24대)</div>
+              <div class="tl-title serif">무신정변·대몽</div>
+              <div class="tl-desc">무신집권기 시작(1170), 강화도 천도, 팔만대장경</div>
+            </div>
+            <div class="tl-card gold">
+              <div class="tl-step">4단계 (25~30대)</div>
+              <div class="tl-title serif">원 간섭기</div>
+              <div class="tl-desc">충렬왕~충정왕, 원나라 내정 간섭, 부마국 체제</div>
+            </div>
+            <div class="tl-card">
+              <div class="tl-step">5단계 (31~34대)</div>
+              <div class="tl-title serif">공민왕·멸망</div>
+              <div class="tl-desc">반원자주 개혁, 신진사대부 성장, 1392년 공양왕</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 고려 핵심 6인 -->
+        <div class="tips-block">
+          <h3 class="serif">2. 시험과 상식에 꼭 나오는 ‘고려 핵심 6인’</h3>
+          <div class="top6-grid">
+            <div class="top6-card">
+              <span class="pill pill-celadon">1대 · 건국</span>
+              <h4 class="serif">태조 (왕건)</h4>
+              <p>918년 고려를 세워 후삼국을 통일하고, 북진 정책과 후손에게 남긴 ‘훈요 10조’를 마련했습니다.</p>
+            </div>
+            <div class="top6-card">
+              <span class="pill pill-celadon">4대 · 왕권 강화</span>
+              <h4 class="serif">광종 (왕소)</h4>
+              <p>노비안검법으로 호족 세력을 약화시키고, 과거제를 처음 도입해 왕권을 크게 강화했습니다.</p>
+            </div>
+            <div class="top6-card" style="border-top-color:var(--gold);">
+              <span class="pill pill-gold">6대 · 체제 정비</span>
+              <h4 class="serif">성종 (왕치)</h4>
+              <p>최승로의 ‘시무 28조’를 받아들여 유교 정치를 확립하고 전국에 12목을 설치했습니다.</p>
+            </div>
+            <div class="top6-card" style="border-top-color:var(--gold);">
+              <span class="pill pill-gold">8대 · 국난 극복</span>
+              <h4 class="serif">현종 (왕순)</h4>
+              <p>거란의 2·3차 침입(강감찬 귀주대첩)을 이겨내고 부처의 힘으로 막기 위해 초조대장경을 만들었습니다.</p>
+            </div>
+            <div class="top6-card" style="border-top-color:var(--crimson);">
+              <span class="pill pill-crimson">23대 · 대몽항쟁</span>
+              <h4 class="serif">고종 (왕철)</h4>
+              <p>몽골의 침입에 맞서 강화도로 수도를 옮기고, 나라의 평안을 기원하며 팔만대장경을 조판했습니다.</p>
+            </div>
+            <div class="top6-card">
+              <span class="pill pill-celadon">31대 · 반원자주</span>
+              <h4 class="serif">공민왕 (왕전)</h4>
+              <p>쌍성총관부 수복, 정동행성 이문소 폐지 등 반원자주 개혁과 신돈을 통한 전민변정도감을 추진했습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 충자 돌림 상식 코너 -->
+        <div class="tips-block">
+          <div class="trivia-box">
+            <h4 class="serif">💡 한 줄 상식: 왜 원 간섭기 왕들은 모두 ‘충(忠)’자 돌림일까요?</h4>
+            <p>
+              25대 충렬왕부터 30대 충정왕까지는 원나라(몽골)의 황실과 혼인한 <strong>부마국(사위 나라)</strong> 시기였기 때문입니다.
+              원나라가 고려 왕에게 <strong>“원나라 황실에 충성한다”</strong>는 뜻을 담아 시호 앞에 <strong>‘충(忠)’</strong>자를 붙이고,
+              독자적인 묘호(태조·광종 등 ‘조·종’)를 쓰지 못하게 했기 때문입니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 왕 상세 모달 -->
+  <div id="king-modal" class="modal-backdrop hidden" onclick="closeBackdrop(event)">
+    <div class="modal-card fade-in">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-head">
+        <div id="m-order" class="modal-order serif">1대</div>
+        <div>
+          <div id="m-era" style="font-size:12px;font-weight:700;color:var(--celadon);">고려 초기·기틀 마련기</div>
+          <h3 id="m-name" class="serif" style="font-size:21px;font-weight:900;">태조 (왕건)</h3>
+          <div id="m-reign" style="font-size:12px;color:var(--ink-light);">재위 918~943</div>
+        </div>
+      </div>
+      <div class="modal-info">
+        <div class="info-row">
+          <span class="info-label">휘(이름)</span>
+          <span id="m-given">왕건</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">가족/계승</span>
+          <span id="m-family">건국 시조</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="serif" style="font-size:14px;color:var(--crimson);margin-bottom:4px;">쉬운 핵심 업적</h4>
+        <p id="m-desc" style="font-size:14px;color:var(--ink);line-height:1.6;"></p>
+      </div>
+      <div style="margin-top:18px;text-align:right;">
+        <button class="btn btn-celadon" style="width:auto;padding:9px 20px;" onclick="closeModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    고려 왕 마스터 (918~1392) · 1대 태조 왕건부터 34대 공양왕까지
+  </footer>
+
+  <script>
+    // 고려 1대 ~ 34대 전체 왕 데이터
+    const KINGS = [
+      // 1. 고려 초기·기틀 마련기 (1대 태조 ~ 7대 목종)
+      { order: 1, name: "태조", given: "왕건", reign: "918~943", era: "early", kw: "후삼국 통일", kwCls: "celadon", highlight: true, family: "건국 시조", desc: "918년 고려를 건국하고 936년 후삼국을 통일했습니다. 호족 포섭(혼인 정책), 북진 정책, 후손에게 남긴 ‘훈요 10조’가 핵심입니다." },
+      { order: 2, name: "혜종", given: "왕무", reign: "943~945", era: "early", kw: "초기 왕위 갈등", kwCls: "", highlight: false, family: "부자 (태조의 맏아들)", desc: "태조의 뒤를 이어 즉위했으나 외척과 호족 세력 사이의 왕위 쟁탈전 속에서 재위 2년 만에 세상을 떠났습니다." },
+      { order: 3, name: "정종", given: "왕요", reign: "945~949", era: "early", kw: "광군 설치", kwCls: "", highlight: false, family: "형제 (태조의 2남)", desc: "거란의 침입에 대비해 ‘광군’을 조직하고 서경(평양)으로 천도를 추진했으나 실현하지 못했습니다." },
+      { order: 4, name: "광종", given: "왕소", reign: "949~975", era: "early", kw: "노비안검법·과거제", kwCls: "celadon", highlight: true, family: "형제 (태조의 3남)", desc: "노비안검법으로 호족의 힘을 꺾고, 쌍기의 건의로 과거제를 도입해 왕권을 크게 강화한 개혁 군주입니다." },
+      { order: 5, name: "경종", given: "왕주", reign: "975~981", era: "early", kw: "시정 전시과", kwCls: "", highlight: false, family: "부자 (광종의 맏아들)", desc: "관직과 인품에 따라 토지를 나누어 주는 ‘시정 전시과’를 처음 시행해 경제 기반을 다졌습니다." },
+      { order: 6, name: "성종", given: "왕치", reign: "981~997", era: "early", kw: "시무 28조·12목", kwCls: "celadon", highlight: true, family: "사촌 (태조의 손자)", desc: "최승로의 ‘시무 28조’를 받아들여 유교 통치 체제를 확립하고, 전국에 12목을 설치해 지방관을 파견했습니다." },
+      { order: 7, name: "목종", given: "왕송", reign: "997~1009", era: "early", kw: "개정 전시과", kwCls: "", highlight: false, family: "조카 (경종의 맏아들)", desc: "관직 중심으로 개편한 ‘개정 전시과’를 시행했으나, 강조의 정변으로 폐위되었습니다." },
+
+      // 2. 문벌귀족기·외침 극복 (8대 현종 ~ 18대 의종)
+      { order: 8, name: "현종", given: "왕순", reign: "1009~1031", era: "noble", kw: "거란 극복·초조대장경", kwCls: "celadon", highlight: true, family: "방계 (태조의 손자)", desc: "거란의 2·3차 침입(강감찬 귀주대첩)을 이겨내고, 부처의 힘으로 외침을 막기 위해 ‘초조대장경’을 조판했습니다." },
+      { order: 9, name: "덕종", given: "왕흠", reign: "1031~1034", era: "noble", kw: "천리장성 시작", kwCls: "", highlight: false, family: "부자 (현종의 맏아들)", desc: "거란과 여진의 침입을 막기 위해 북쪽 국경에 ‘천리장성’을 쌓기 시작했습니다." },
+      { order: 10, name: "정종", given: "왕형", reign: "1034~1046", era: "noble", kw: "천리장성 완성", kwCls: "", highlight: false, family: "형제 (현종의 2남)", desc: "형 덕종의 뒤를 이어 천리장성을 완성하며 북방 방어를 든든히 했습니다." },
+      { order: 11, name: "문종", given: "왕휘", reign: "1046~1083", era: "noble", kw: "문벌귀족 전성기", kwCls: "", highlight: true, family: "형제 (현종의 3남)", desc: "경정 전시과 정비, 법령 정비, 불교·문화 발전 등 고려 문벌귀족 시대의 전성기를 이끌었습니다." },
+      { order: 12, name: "순종", given: "왕훈", reign: "1083", era: "noble", kw: "최단기 재위", kwCls: "", highlight: false, family: "부자 (문종의 맏아들)", desc: "즉위한 지 불과 석 달 만에 병으로 세상을 떠나 고려 왕 중 가장 짧게 재위했습니다." },
+      { order: 13, name: "선종", given: "왕운", reign: "1083~1094", era: "noble", kw: "대각국사 의천", kwCls: "", highlight: false, family: "형제 (문종의 2남)", desc: "동생 의천이 송나라에 다녀와 해동천태종을 여는 등 불교 문화가 크게 꽃피었습니다." },
+      { order: 14, name: "헌종", given: "왕욱", reign: "1094~1095", era: "noble", kw: "어린 나이 즉위", kwCls: "", highlight: false, family: "부자 (선종의 맏아들)", desc: "11세의 어린 나이에 즉위했으나 숙부 숙종에게 왕위를 물려주었습니다." },
+      { order: 15, name: "숙종", given: "왕옹", reign: "1095~1105", era: "noble", kw: "별무반·화폐", kwCls: "", highlight: true, family: "숙부 (문종의 3남)", desc: "여진 정벌을 위한 ‘별무반’을 조직하고, 해동통보·삼한통보·은병(활구) 등 화폐를 발행했습니다." },
+      { order: 16, name: "예종", given: "왕우", reign: "1105~1122", era: "noble", kw: "동북 9성·청자", kwCls: "", highlight: false, family: "부자 (숙종의 맏아들)", desc: "윤관의 별무반으로 여진을 몰아내 동북 9성을 쌓았고, 국자감에 7재를 두어 학문을 장려했습니다." },
+      { order: 17, name: "인종", given: "왕해", reign: "1122~1146", era: "noble", kw: "이자겸·묘청의 난", kwCls: "crimson", highlight: false, family: "부자 (예종의 맏아들)", desc: "이자겸의 난과 묘청의 서경 천도 운동을 겪으며 문벌귀족 사회가 크게 흔들렸습니다(삼국사기 편찬)." },
+      { order: 18, name: "의종", given: "왕현", reign: "1146~1170", era: "noble", kw: "무신정변 계기", kwCls: "crimson", highlight: true, family: "부자 (인종의 맏아들)", desc: "문신을 우대하고 무신을 차별하며 연회를 즐기다가, 1170년 정중부 등이 일으킨 ‘무신정변’으로 폐위되었습니다." },
+
+      // 3. 무신집권기·대몽항쟁 (19대 명종 ~ 24대 원종)
+      { order: 19, name: "명종", given: "왕호", reign: "1170~1197", era: "military", kw: "무신집권기 본격화", kwCls: "crimson", highlight: true, family: "형제 (인종의 3남)", desc: "무신정변 이후 즉위해 정중부·경대승·이의민·최충헌으로 이어지는 무신집권기가 본격화되었습니다." },
+      { order: 20, name: "신종", given: "왕탁", reign: "1197~1204", era: "military", kw: "최씨 정권·만적의 난", kwCls: "", highlight: false, family: "형제 (인종의 5남)", desc: "최충헌에 의해 왕위에 올랐으며, 노비 만적의 난 등 백성과 천민의 봉기가 잇따랐습니다." },
+      { order: 21, name: "희종", given: "왕영", reign: "1204~1211", era: "military", kw: "최충헌 제거 시도", kwCls: "", highlight: false, family: "부자 (신종의 맏아들)", desc: "최충헌을 제거하려 했으나 실패하고 폐위되어 강화도로 쫓겨났습니다." },
+      { order: 22, name: "강종", given: "왕오", reign: "1211~1213", era: "military", kw: "최충헌 옹립", kwCls: "", highlight: false, family: "방계 (명종의 맏아들)", desc: "최충헌에 의해 옹립되었으나 재위 2년 만에 병으로 세상을 떠났습니다." },
+      { order: 23, name: "고종", given: "왕철", reign: "1213~1259", era: "military", kw: "강화도 천도·팔만대장경", kwCls: "celadon", highlight: true, family: "부자 (강종의 맏아들)", desc: "몽골 침입에 맞서 강화도로 천도해 장기 항전을 벌였고, 호국 신앙으로 ‘팔만대장경’을 완성했습니다." },
+      { order: 24, name: "원종", given: "왕식", reign: "1259~1274", era: "military", kw: "개경 환도·삼별초", kwCls: "", highlight: false, family: "부자 (고종의 맏아들)", desc: "무신정권을 끝내고 1270년 개경으로 환도했습니다. 이에 반발해 삼별초가 대몽항쟁을 이어갔습니다." },
+
+      // 4. 원 간섭기 (25대 충렬왕 ~ 30대 충정왕)
+      { order: 25, name: "충렬왕", given: "왕거", reign: "1274~1308", era: "yuan", kw: "원 간섭기 시작", kwCls: "crimson", highlight: true, family: "부자 (원종의 맏아들)", desc: "최초의 ‘충’자 돌림 왕으로, 원나라 공주와 혼인하며 부마국이 되었고 여원 연합군의 일본 원정에 동원되었습니다." },
+      { order: 26, name: "충선왕", given: "왕장", reign: "1308~1313", era: "yuan", kw: "만권당 설치", kwCls: "", highlight: false, family: "부자 (충렬왕의 맏아들)", desc: "원나라 수도 연경에 학문 연구소 ‘만권당’을 세워 이제현 등 고려 학자들과 원나라 학자들이 교류하게 했습니다." },
+      { order: 27, name: "충숙왕", given: "왕도", reign: "1313~1339", era: "yuan", kw: "찰리변위도감", kwCls: "", highlight: false, family: "부자 (충선왕의 2남)", desc: "권문세족의 횡포를 바로잡기 위해 노력했으나 원나라의 간섭과 왕위 다툼으로 두 차례 즉위했습니다." },
+      { order: 28, name: "충혜왕", given: "왕정", reign: "1330~1344", era: "yuan", kw: "정치 혼란", kwCls: "", highlight: false, family: "부자 (충숙왕의 맏아들)", desc: "실정과 혼란이 거듭되어 원나라에 의해 폐위되고 유배 가던 길에 세상을 떠났습니다." },
+      { order: 29, name: "충목왕", given: "왕흔", reign: "1344~1348", era: "yuan", kw: "정치도감 설치", kwCls: "", highlight: false, family: "부자 (충혜왕의 맏아들)", desc: "8세의 어린 나이로 즉위해 정치도감을 설치하고 개혁을 시도했으나 일찍 세상을 떠났습니다." },
+      { order: 30, name: "충정왕", given: "왕저", reign: "1348~1351", era: "yuan", kw: "왜구 침입 시작", kwCls: "", highlight: false, family: "형제 (충혜왕의 서자)", desc: "마지막 ‘충’자 돌림 왕으로, 왜구의 침입이 본격화되었고 숙부 공민왕에게 왕위를 넘겼습니다." },
+
+      // 5. 반원자주·고려 말기 (31대 공민왕 ~ 34대 공양왕)
+      { order: 31, name: "공민왕", given: "왕전", reign: "1351~1374", era: "late", kw: "반원자주·전민변정도감", kwCls: "celadon", highlight: true, family: "숙부 (충숙왕의 2남)", desc: "쌍성총관부 수복, 정동행성 이문소 폐지 등 반원자주 개혁과 신돈을 통한 ‘전민변정도감’으로 권문세족을 견제했습니다." },
+      { order: 32, name: "우왕", given: "왕우", reign: "1374~1388", era: "late", kw: "위화도 회군(1388)", kwCls: "crimson", highlight: false, family: "공민왕의 양자(계승)", desc: "최영과 요동 정벌을 추진했으나 이성계가 위화도 회군을 일으켜 폐위되었습니다." },
+      { order: 33, name: "창왕", given: "왕창", reign: "1388~1389", era: "late", kw: "재위 1년 폐위", kwCls: "", highlight: false, family: "부자 (우왕의 아들)", desc: "위화도 회군 직후 9세에 즉위했으나 이성계·정도전 세력에 의해 1년 만에 폐위되었습니다." },
+      { order: 34, name: "공양왕", given: "왕요", reign: "1389~1392", era: "late", kw: "고려 마지막 왕", kwCls: "crimson", highlight: true, family: "방계 (신종의 7대손)", desc: "과전법이 공포되며 신진사대부가 권력을 잡았고, 1392년 이성계에게 왕위를 넘겨주며 고려가 멸망했습니다." }
+    ];
+
+    // 모드 1: 왕 이름 & 업적 퀴즈 (12문제)
+    const ACHIEVEMENT_QUIZ = [
+      { order: 1, q: "918년 고려를 건국해 후삼국을 통일하고, 후손에게 ‘훈요 10조’를 남긴 왕은?" },
+      { order: 4, q: "노비안검법으로 호족 세력을 약화시키고 과거제를 처음 도입한 왕은?" },
+      { order: 6, q: "최승로의 ‘시무 28조’를 수용하고 전국에 12목을 설치한 왕은?" },
+      { order: 8, q: "거란의 2·3차 침입을 극복하고 ‘초조대장경’을 조판한 왕은?" },
+      { order: 11, q: "경정 전시과와 법령을 정비하며 고려 문벌귀족 전성기를 이끈 왕은?" },
+      { order: 15, q: "여진 정벌을 위한 ‘별무반’을 조직하고 은병(활구) 등 화폐를 발행한 왕은?" },
+      { order: 18, q: "문신 우대와 무신 차별로 인해 1170년 ‘무신정변’의 계기가 된 왕은?" },
+      { order: 19, q: "무신정변 이후 즉위해 최충헌 등으로 이어지는 무신집권기가 본격화된 왕은?" },
+      { order: 23, q: "몽골 침입에 맞서 강화도로 천도하고 ‘팔만대장경’을 조판한 왕은?" },
+      { order: 25, q: "최초의 ‘충’자 돌림 왕으로, 고려의 원 간섭기가 시작된 시기의 왕은?" },
+      { order: 31, q: "쌍성총관부 수복 등 반원자주 개혁과 ‘전민변정도감’을 추진한 왕은?" },
+      { order: 34, q: "1392년 이성계에게 왕위를 넘겨주며 막을 내린 고려의 마지막 왕은?" }
+    ];
+
+    // 모드 2: 시대 흐름 & 순서 맞추기 (10문제)
+    const ORDER_QUIZ = [
+      { q: "고려 초기, 태조 왕건 다음으로 ‘노비안검법과 과거제’를 실시한 4대 왕은?", hint: "1대 태조 → ... → [ ? ] → 6대 성종", target: 4, pool: [4, 6, 8, 11] },
+      { q: "광종 이후 최승로의 시무 28조를 받아들여 12목을 설치한 왕은?", hint: "4대 광종 → 5대 경종 → [ ? ]", target: 6, pool: [6, 1, 15, 23] },
+      { q: "고려 초기·기틀 마련기를 지나 문벌귀족기 첫머리에 거란 침입을 극복한 왕은?", hint: "7대 목종 → [ ? ] (귀주대첩·초조대장경)", target: 8, pool: [8, 4, 18, 25] },
+      { q: "문벌귀족기, 문종 전성기 이후 별무반과 화폐를 발행한 왕은?", hint: "11대 문종 → ... → [ ? ] → 17대 인종", target: 15, pool: [15, 6, 19, 31] },
+      { q: "문벌귀족기 마지막에 무신정변(1170)이 일어난 직후의 시대는?", hint: "18대 의종 폐위 → 19대 명종 즉위", target: 19, pool: [19, 11, 25, 31] },
+      { q: "무신집권기 중 몽골의 침입을 피해 강화도로 천도한 왕은?", hint: "19대 명종 → ... → [ ? ] → 24대 원종", target: 23, pool: [23, 8, 15, 34] },
+      { q: "개경 환도 이후 원 간섭기가 시작되며 처음 ‘충(忠)’자 돌림을 쓴 왕은?", hint: "24대 원종 → [ ? ] → 26대 충선왕", target: 25, pool: [25, 23, 31, 34] },
+      { q: "다음 중 ‘원 간섭기’에 속하는 왕은 누구일까요?", hint: "충렬왕 ~ 충정왕 (25~30대)", target: 26, pool: [26, 6, 11, 31] },
+      { q: "원 간섭기(충정왕)가 끝나고 반원자주 개혁을 시작한 31대 왕은?", hint: "30대 충정왕 → [ ? ] → 32대 우왕", target: 31, pool: [31, 25, 19, 4] },
+      { q: "다음 중 고려의 474년 역사에서 가장 마지막에 즉위한 왕은?", hint: "1389~1392 재위 · 고려 34대", target: 34, pool: [34, 31, 25, 23] }
+    ];
+
+    const ERA_SECTIONS = [
+      { id: "early", title: "1. 고려 초기·기틀 마련기 (1대 태조 ~ 7대 목종)", cls: "" },
+      { id: "noble", title: "2. 문벌귀족기·외침 극복 (8대 현종 ~ 18대 의종)", cls: "gold" },
+      { id: "military", title: "3. 무신집권기·대몽항쟁 (19대 명종 ~ 24대 원종)", cls: "crimson" },
+      { id: "yuan", title: "4. 원 간섭기 (25대 충렬왕 ~ 30대 충정왕)", cls: "gold" },
+      { id: "late", title: "5. 반원자주·고려 말기 (31대 공민왕 ~ 34대 공양왕)", cls: "" }
+    ];
+
+    let currentMode = 'achievement';
+    let questions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let locked = false;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function switchTab(tab) {
+      ['home', 'quiz', 'result', 'genealogy', 'tips'].forEach(id => {
+        document.getElementById(`screen-${id}`).classList.add('hidden');
+      });
+      ['home', 'genealogy', 'tips'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.remove('active');
+      });
+
+      document.getElementById(`screen-${tab}`).classList.remove('hidden');
+      if (tab === 'home' || tab === 'quiz' || tab === 'result') {
+        document.getElementById('tab-home').classList.add('active');
+      } else {
+        document.getElementById(`tab-${tab}`).classList.add('active');
+      }
+
+      if (tab === 'genealogy') renderGenealogy('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildOptions(targetOrder, fixedPool = null) {
+      const target = KINGS.find(k => k.order === targetOrder);
+      if (fixedPool) {
+        return shuffle(fixedPool.map(o => KINGS.find(k => k.order === o)));
+      }
+      const others = shuffle(KINGS.filter(k => k.order !== targetOrder && k.highlight)).slice(0, 3);
+      return shuffle([target, ...others]);
+    }
+
+    function startGame(mode) {
+      currentMode = mode;
+      currentIdx = 0;
+      score = 0;
+      locked = false;
+
+      const pill = document.getElementById('quiz-mode-pill');
+      if (mode === 'achievement') {
+        pill.textContent = '모드 1 · 왕 이름 & 업적 퀴즈';
+        pill.className = 'pill pill-celadon';
+        questions = shuffle(ACHIEVEMENT_QUIZ).map(item => {
+          const correct = KINGS.find(k => k.order === item.order);
+          return {
+            sub: `${correct.order}대 왕 · 핵심 업적`,
+            question: item.q,
+            hint: `힌트: 재위 ${correct.reign} · ${correct.kw}`,
+            correct,
+            options: buildOptions(item.order)
+          };
+        });
+      } else {
+        pill.textContent = '모드 2 · 시대 흐름 & 순서 맞추기';
+        pill.className = 'pill pill-gold';
+        questions = ORDER_QUIZ.map(item => {
+          const correct = KINGS.find(k => k.order === item.target);
+          return {
+            sub: '고려 5단계 흐름 잡기',
+            question: item.q,
+            hint: item.hint,
+            correct,
+            options: buildOptions(item.target, item.pool)
+          };
+        });
+      }
+
+      ['home', 'result', 'genealogy', 'tips'].forEach(id => document.getElementById(`screen-${id}`).classList.add('hidden'));
+      document.getElementById('screen-quiz').classList.remove('hidden');
+      document.getElementById('tab-home').classList.add('active');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const q = questions[currentIdx];
+      const total = questions.length;
+
+      document.getElementById('quiz-progress-text').textContent = `${currentIdx + 1} / ${total}`;
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      document.getElementById('quiz-sub').textContent = q.sub;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const hintEl = document.getElementById('quiz-hint');
+      hintEl.textContent = q.hint;
+      hintEl.classList.remove('hidden');
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const wrap = document.getElementById('quiz-options');
+      wrap.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <div>
+            <div class="opt-name serif">${opt.name} <span style="font-size:12px;font-weight:400;color:var(--ink-light);">(${opt.given})</span></div>
+            <div class="opt-sub">${opt.order}대 · 재위 ${opt.reign}</div>
+          </div>
+          <span class="opt-badge">선택</span>
+        `;
+        btn.onclick = () => checkAnswer(opt, btn);
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById('btn-next').textContent =
+        currentIdx === total - 1 ? '결과 & 전체 계보 보기 →' : '다음 문제 →';
+    }
+
+    function checkAnswer(selected, clickedBtn) {
+      if (locked) return;
+      locked = true;
+
+      const q = questions[currentIdx];
+      const isRight = selected.order === q.correct.order;
+
+      document.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        const nameText = b.querySelector('.opt-name').childNodes[0].textContent.trim();
+        if (nameText === q.correct.name) {
+          b.classList.add('correct');
+          b.querySelector('.opt-badge').textContent = '정답';
+        }
+      });
+
+      if (!isRight) {
+        clickedBtn.classList.add('wrong');
+        clickedBtn.querySelector('.opt-badge').textContent = '오답';
+      } else {
+        score += 10;
+        document.getElementById('quiz-score').textContent = score;
+      }
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden', 'wrong');
+      if (!isRight) fb.classList.add('wrong');
+
+      document.getElementById('feedback-title').textContent = isRight
+        ? `O 정답입니다! ${q.correct.order}대 ${q.correct.name} (${q.correct.given})`
+        : `X 아쉽습니다! 정답은 ${q.correct.order}대 ${q.correct.name} (${q.correct.given})`;
+      document.getElementById('feedback-meta').textContent = `재위 ${q.correct.reign}`;
+      document.getElementById('feedback-desc').textContent = q.correct.desc;
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        const total = questions.length;
+        const max = total * 10;
+        const correctCnt = score / 10;
+        document.getElementById('result-score').textContent = `${score} / ${max}점`;
+        document.getElementById('result-detail').textContent = `${total}문제 중 ${correctCnt}문제 정답`;
+        document.getElementById('result-title').textContent =
+          correctCnt >= total - 1 ? '대단해요! 고려사 마스터 등급!' :
+          correctCnt >= Math.ceil(total * 0.6) ? '아주 훌륭한 실력입니다!' : '좋은 출발입니다!';
+        document.getElementById('screen-quiz').classList.add('hidden');
+        document.getElementById('screen-result').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function filterGenealogy(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderGenealogy(filter);
+    }
+
+    function renderGenealogy(filter = 'all') {
+      const container = document.getElementById('genealogy-container');
+      container.innerHTML = '';
+
+      const sections = filter === 'all' ? ERA_SECTIONS : ERA_SECTIONS.filter(s => s.id === filter);
+
+      sections.forEach(sec => {
+        const list = KINGS.filter(k => k.era === sec.id);
+        const secEl = document.createElement('div');
+        secEl.className = 'era-section';
+
+        const header = document.createElement('div');
+        header.className = `era-title-bar ${sec.cls}`;
+        header.innerHTML = `<span>${sec.title}</span><span style="font-size:12px;opacity:0.85;">${list.length}명</span>`;
+        secEl.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'genealogy-grid';
+
+        list.forEach(k => {
+          const card = document.createElement('button');
+          const cls = k.highlight ? 'highlight' : (k.era === 'yuan' ? 'yuan' : '');
+          card.className = `king-card ${cls}`;
+          card.onclick = () => openModal(k);
+          card.innerHTML = `
+            <div class="king-top">
+              <span class="order-tag">${k.order}대</span>
+              <span class="kw-badge ${k.kwCls}">${k.kw}</span>
+            </div>
+            <div class="king-name serif">${k.name}</div>
+            <div class="king-reign">재위 ${k.reign}</div>
+          `;
+          grid.appendChild(card);
+        });
+
+        secEl.appendChild(grid);
+        container.appendChild(secEl);
+      });
+    }
+
+    function openModal(k) {
+      const eraObj = ERA_SECTIONS.find(s => s.id === k.era);
+      document.getElementById('m-order').textContent = `${k.order}대`;
+      document.getElementById('m-era').textContent = eraObj ? eraObj.title.split(' (')[0] : '';
+      document.getElementById('m-name').textContent = `${k.name} (${k.given})`;
+      document.getElementById('m-reign').textContent = `재위 ${k.reign}`;
+      document.getElementById('m-given').textContent = k.given;
+      document.getElementById('m-family').textContent = k.family;
+      document.getElementById('m-desc').textContent = k.desc;
+      document.getElementById('king-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('king-modal').classList.add('hidden');
+    }
+
+    function closeBackdrop(e) {
+      if (e.target.id === 'king-modal') closeModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
