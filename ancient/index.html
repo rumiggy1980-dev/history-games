@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고대사 마스터: 환국·신시배달·단군조선</title>
+  <style>
+    :root {
+      --bg-hanji: #f7f3e8;
+      --bg-hanji-dark: #ebe2cf;
+      --card-bg: #fffdf8;
+      --ink: #2b2623;
+      --ink-light: #62564e;
+      --border-tan: #d1c3aa;
+
+      /* 천·지·인 고대 우주론 포인트 컬러 */
+      --indigo: #1e3a5f;       /* 하늘(천) - 깊은 우주 남색 */
+      --indigo-dark: #142842;
+      --indigo-soft: #eaeff5;
+
+      --gold: #c8962e;         /* 태양/인간 - 금색 */
+      --gold-dark: #9c721b;
+      --gold-soft: #fdf6e3;
+
+      --vermilion: #9e3a32;    /* 땅/강조 - 주홍색 */
+      --vermilion-dark: #782a24;
+      --vermilion-soft: #faecea;
+
+      --ok: #2e6b54;
+      --ok-soft: #e8f5ef;
+      --bad: #a63434;
+      --bad-soft: #fbeaea;
+
+      --shadow: 0 8px 24px rgba(43, 38, 35, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background-color: var(--bg-hanji);
+      background-image: radial-gradient(#dcd0b8 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    .serif {
+      font-family: "Batang", "Noto Serif KR", Georgia, serif;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* 상단 헤더 및 탭 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 243, 232, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--border-tan);
+      box-shadow: 0 2px 10px rgba(43, 38, 35, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+      color: #fdf6e3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.3);
+      flex-shrink: 0;
+      border: 1.5px solid var(--gold);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-tan);
+      background: var(--card-bg);
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+    }
+
+    .tab-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.25);
+    }
+
+    /* 사료 안내 배너 */
+    .notice-bar {
+      max-width: 1120px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .notice-inner {
+      background: var(--indigo-soft);
+      border: 1px solid #c3d0e0;
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--indigo-dark);
+      line-height: 1.45;
+    }
+
+    /* 메인 영역 */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 2px solid var(--border-tan);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+    }
+
+    /* 홈 / 게임 시작 */
+    .hero {
+      text-align: center;
+      background: linear-gradient(155deg, #fffdf8 0%, #f4ede0 100%);
+    }
+
+    .stamp {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1.5px solid var(--indigo);
+      color: var(--indigo-dark);
+      background: var(--indigo-soft);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--ink-light);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+      text-align: left;
+    }
+
+    .mode-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--border-tan);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--indigo);
+      box-shadow: 0 10px 22px rgba(43, 38, 35, 0.09);
+    }
+
+    .mode-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .pill-indigo { background: var(--indigo-soft); color: var(--indigo-dark); }
+    .pill-gold { background: rgba(200, 150, 46, 0.16); color: #8c620f; }
+    .pill-vermilion { background: var(--vermilion-soft); color: var(--vermilion); }
+    .pill-ink { background: rgba(43, 38, 35, 0.09); color: var(--ink); }
+
+    .mode-card h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .mode-card p {
+      font-size: 13.5px;
+      color: var(--ink-light);
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-indigo { background: linear-gradient(135deg, var(--indigo), var(--indigo-dark)); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; }
+    .btn-vermilion { background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark)); color: #fff; }
+    .btn-outline {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-tan);
+      color: var(--ink);
+      width: auto;
+      padding: 10px 18px;
+    }
+    .btn-outline:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    .quick-flow {
+      margin-top: 22px;
+      background: var(--gold-soft);
+      border: 1.5px solid #e4cb90;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .quick-flow strong {
+      color: var(--gold-dark);
+    }
+
+    /* 퀴즈 화면 */
+    .quiz-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-hanji-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--gold), var(--vermilion));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-q-area {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+
+    .quiz-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .quiz-hint {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid #e4cb90;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 15px 16px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.correct {
+      border: 2px solid var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .option-btn.wrong {
+      border: 2px solid var(--bad);
+      background: var(--bad-soft);
+    }
+
+    .opt-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .opt-sub {
+      font-size: 12px;
+      color: var(--ink-light);
+      margin-top: 2px;
+    }
+
+    .opt-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-hanji);
+      color: var(--ink-light);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .opt-badge { background: var(--ok); color: #fff; }
+    .option-btn.wrong .opt-badge { background: var(--bad); color: #fff; }
+
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 5px solid var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--bad);
+      background: var(--bad-soft);
+    }
+
+    .feedback-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ok);
+    }
+
+    .feedback-box.wrong .feedback-title {
+      color: var(--bad);
+    }
+
+    .feedback-desc {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 결과 화면 */
+    .result-box {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 36px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 2px solid #e4cb90;
+      margin: 16px 0;
+    }
+
+    .score-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      line-height: 1.1;
+    }
+
+    /* 전체 계보 보기 */
+    .gen-header {
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--bg-hanji-dark);
+      margin-bottom: 18px;
+    }
+
+    .era-section {
+      margin-bottom: 28px;
+    }
+
+    .era-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .era-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 11px 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-weight: 800;
+      border-left: 5px solid var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+
+    .era-title-bar.gold {
+      border-left-color: var(--gold);
+      background: var(--gold-soft);
+      color: #7d5910;
+    }
+
+    .era-title-bar.vermilion {
+      border-left-color: var(--vermilion);
+      background: var(--vermilion-soft);
+      color: var(--vermilion-dark);
+    }
+
+    .sub-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 12px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .state-badge {
+      background: linear-gradient(145deg, #fffdf8, #f2ede2);
+      border: 1.5px solid #c3d0e0;
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--indigo-dark);
+    }
+
+    .genealogy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    .king-card {
+      background: linear-gradient(145deg, #fffdf8, #f4ece0);
+      border: 1.5px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 13px;
+      text-align: left;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .king-card:hover {
+      border-color: var(--indigo);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(43, 38, 35, 0.1);
+    }
+
+    .king-card.baedal {
+      border-color: #e2ca8a;
+      background: linear-gradient(145deg, #fffdf5, #fbf1d9);
+    }
+
+    .king-card.dangun {
+      border-color: #dfbbb8;
+      background: linear-gradient(145deg, #fffaf8, #f7eae8);
+    }
+
+    .king-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .order-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--indigo);
+      color: #fffdf8;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .king-card.baedal .order-tag { background: var(--gold-dark); }
+    .king-card.dangun .order-tag { background: var(--vermilion); }
+
+    .source-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(30, 58, 95, 0.1);
+      color: var(--indigo-dark);
+    }
+
+    .source-tag.shared {
+      background: rgba(158, 58, 50, 0.12);
+      color: var(--vermilion-dark);
+    }
+
+    .king-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .king-note {
+      font-size: 12px;
+      color: var(--ink-light);
+      line-height: 1.35;
+    }
+
+    /* 암기팁 탭 */
+    .tips-block {
+      margin-bottom: 26px;
+    }
+
+    .tips-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .tips-block h3 {
+      font-size: 19px;
+      color: var(--indigo-dark);
+      margin-bottom: 12px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .tl-card {
+      background: var(--indigo-soft);
+      border: 1.5px solid #c3d0e0;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .tl-card.gold { background: var(--gold-soft); border-color: #e4cb90; }
+    .tl-card.vermilion { background: var(--vermilion-soft); border-color: #dfbbb8; }
+
+    .tl-step {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+    .tl-card.gold .tl-step { color: var(--gold-dark); }
+    .tl-card.vermilion .tl-step { color: var(--vermilion); }
+
+    .tl-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .tl-desc {
+      font-size: 13px;
+      color: var(--ink-light);
+      line-height: 1.45;
+    }
+
+    .top6-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .top6-card {
+      background: #fffdf8;
+      border: 1.5px solid var(--border-tan);
+      border-top: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .top6-card.gold { border-top-color: var(--gold); }
+    .top6-card.vermilion { border-top-color: var(--vermilion); }
+
+    .top6-card h4 {
+      font-size: 16px;
+      margin: 5px 0 6px;
+      color: var(--ink);
+    }
+
+    .top6-card p {
+      font-size: 13px;
+      color: var(--ink-light);
+    }
+
+    .compare-box {
+      background: linear-gradient(135deg, #f3f5f8, #f7f1e5);
+      border: 1.5px solid #c9d2dd;
+      border-left: 5px solid var(--indigo);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compare-box h4 {
+      color: var(--indigo-dark);
+      font-size: 15.5px;
+      margin-bottom: 2px;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 28, 36, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-tan);
+      border-radius: 18px;
+      max-width: 490px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-hanji);
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-right: 32px;
+    }
+
+    .modal-order {
+      min-width: 52px;
+      height: 52px;
+      padding: 0 8px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo), var(--indigo-dark));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .modal-order.gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
+    .modal-order.vermilion { background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark)); }
+
+    .modal-info {
+      background: var(--bg-hanji);
+      border: 1px solid #e1d5be;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .info-label {
+      width: 72px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    footer {
+      border-top: 1.5px solid var(--border-tan);
+      background: var(--bg-hanji-dark);
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    /* 반응형 */
+    @media (max-width: 960px) {
+      .genealogy-grid { grid-template-columns: repeat(3, 1fr); }
+      .states-grid { grid-template-columns: repeat(4, 1fr); }
+      .top6-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 680px) {
+      .hero h2 { font-size: 22px; }
+      .mode-grid, .options-grid, .timeline-grid, .top6-grid { grid-template-columns: 1fr; }
+      .genealogy-grid { grid-template-columns: repeat(2, 1fr); }
+      .states-grid { grid-template-columns: repeat(3, 1fr); }
+      .panel { padding: 20px 16px; }
+    }
+
+    @media (max-width: 440px) {
+      .states-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 & 3개 탭 -->
+  <header>
+    <div class="header-inner">
+      <button class="brand" onclick="switchTab('home')">
+        <div class="brand-mark serif">天</div>
+        <div>
+          <div class="brand-title serif">고대사 마스터</div>
+          <div class="brand-sub">십이환국(환단고기 전승) · 신시배달 · 단군조선 핵심 연대기</div>
+        </div>
+      </button>
+      <nav class="nav-tabs" aria-label="주요 메뉴">
+        <button id="tab-home" class="tab-btn active" onclick="switchTab('home')">게임 시작</button>
+        <button id="tab-genealogy" class="tab-btn" onclick="switchTab('genealogy')">전체 계보 보기</button>
+        <button id="tab-tips" class="tab-btn" onclick="switchTab('tips')">쉬운 핵심 암기팁</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 사료 구분 안내 배너 -->
+  <div class="notice-bar">
+    <div class="notice-inner">
+      <strong>안내:</strong> 이 게임의 <strong>십이환국(12연방 국가)과 7세 환인 계보</strong>는 전통 사서 전승인 『환단고기』의 서술을 바탕으로 구성했습니다.
+      주류 역사학(정사)에서는 『삼국유사』 등의 단군 신화·건국 기록과는 구분하며, 『환단고기』는 신화·전승 및 위서 논란이 있는 자료로 다룹니다.
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. 게임 시작 (홈) -->
+    <section id="screen-home" class="fade-in">
+      <div class="panel hero">
+        <div class="stamp">환국 (천·지·인) · 신시배달 · 단군조선 (홍익인간)</div>
+        <h2 class="serif">십이환국에서 신시배달, 단군조선까지<br />쉽고 간단하게 만나는 고대사 전승</h2>
+        <p>
+          하늘·땅·사람(천·지·인) 사상으로 이어지는 <strong>환국(12연방·7세 환인)</strong>,
+          <strong>신시배달(거발환 환웅·치우천황)</strong>, <strong>단군조선(단군왕검·홍익인간)</strong>의
+          핵심 키워드와 흐름을 가벼운 퀴즈로 익혀보세요.
+        </p>
+
+        <div class="mode-grid">
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">
+                <span class="pill pill-indigo">모드 1 · 핵심 전승</span>
+                <span style="font-size:12px;color:var(--ink-light);font-weight:700;">12문제</span>
+              </div>
+              <h3 class="serif">환국·배달·단군 핵심 퀴즈</h3>
+              <p>12환국(비리국·수밀이국 등), 7세 환인(안파견~지위리), 신시배달(거발환·치우천황·복희·신농), 단군조선(홍익인간·단군왕검·팔조법)을 맞춰보세요.</p>
+            </div>
+            <button class="btn btn-indigo" onclick="startGame('achievement')">핵심 퀴즈 시작하기</button>
+          </div>
+
+          <div class="mode-card">
+            <div>
+              <div class="mode-meta">
+                <span class="pill pill-gold">모드 2 · 큰 흐름</span>
+                <span style="font-size:12px;color:var(--ink-light);font-weight:700;">8문제</span>
+              </div>
+              <h3 class="serif">시대 흐름 & 순서 맞추기</h3>
+              <p>환국 → 신시배달 → 단군조선 3단계 중 어떤 시대, 지도자, 사건이 더 먼저였는지 4지선다로 쉽고 빠르게 익혀보세요.</p>
+            </div>
+            <button class="btn btn-gold" onclick="startGame('order')">순서 퀴즈 시작하기</button>
+          </div>
+        </div>
+
+        <div class="quick-flow">
+          <strong>한눈에 보는 3단계 흐름:</strong>
+          ① <strong>환국</strong> (7세 환인 · 12환국 연방 전승) →
+          ② <strong>신시배달</strong> (거발환 환웅 개천 · 치우천황) →
+          ③ <strong>단군조선</strong> (단군왕검 · 홍익인간 · 고조선 개국)
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 화면 -->
+    <section id="screen-quiz" class="hidden fade-in">
+      <div class="quiz-wrap">
+        <div class="panel" style="padding:16px 20px;">
+          <div class="quiz-status">
+            <span id="quiz-mode-pill" class="pill pill-indigo">환국·배달·단군 핵심 퀴즈</span>
+            <div>
+              문항 <span id="quiz-progress-text">1 / 12</span>
+              &nbsp;·&nbsp;
+              점수 <span id="quiz-score" style="color:var(--indigo-dark);">0</span>점
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="quiz-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="quiz-q-area">
+            <div id="quiz-sub" class="quiz-sub">고대사 핵심 전승</div>
+            <h2 id="quiz-question" class="quiz-question serif">문제가 표시됩니다.</h2>
+            <div id="quiz-hint" class="quiz-hint hidden"></div>
+          </div>
+
+          <div id="quiz-options" class="options-grid"></div>
+
+          <div id="quiz-feedback" class="feedback-box hidden fade-in">
+            <div class="feedback-head">
+              <div id="feedback-title" class="feedback-title serif">O 정답입니다!</div>
+              <span id="feedback-meta" class="pill pill-ink">전승 구분</span>
+            </div>
+            <p id="feedback-desc" class="feedback-desc"></p>
+            <div class="feedback-actions">
+              <button id="btn-next" class="btn btn-indigo" style="width:auto;padding:10px 20px;" onclick="nextQuestion()">다음 문제 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <button class="btn btn-outline" onclick="switchTab('home')">← 모드 선택으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 결과 화면 -->
+    <section id="screen-result" class="hidden fade-in">
+      <div class="panel result-box">
+        <div class="stamp">도전 완료</div>
+        <h2 id="result-title" class="serif" style="font-size:26px;margin-bottom:6px;">훌륭합니다!</h2>
+        <div class="score-circle">
+          <span style="font-size:12px;color:var(--ink-light);font-weight:700;">최종 점수</span>
+          <span id="result-score" class="score-num serif">120 / 120점</span>
+          <span id="result-detail" style="font-size:13px;color:var(--ink-light);">12문제 중 12문제 정답</span>
+        </div>
+        <p id="result-msg" style="font-size:14.5px;color:var(--ink-light);margin-bottom:22px;">
+          수고하셨습니다! 이제 환국(12연방·7세 환인), 신시배달, 단군조선의 전체 계보를 한눈에 확인해 보세요.
+        </p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-gold" style="width:auto;padding:12px 24px;" onclick="startGame(currentMode)">다시 도전하기</button>
+          <button class="btn btn-indigo" style="width:auto;padding:12px 24px;" onclick="switchTab('genealogy')">전체 계보 한눈에 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 전체 계보 보기 -->
+    <section id="screen-genealogy" class="hidden fade-in">
+      <div class="panel">
+        <div class="gen-header">
+          <span style="font-size:12px;font-weight:800;color:var(--indigo);">천·지·인 고대사 전승 계보</span>
+          <h2 class="serif" style="font-size:24px;margin-top:2px;">환국 · 신시배달 · 단군조선 전체 계보 보기</h2>
+          <p style="font-size:13px;color:var(--ink-light);margin-top:3px;">
+            각 카드를 클릭하면 <strong>이름/대수, 시대, 핵심 키워드, 쉬운 요약, 전승 출처 구분</strong>을 볼 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 1. 환국 -->
+        <div class="era-section">
+          <div class="era-title-bar">
+            <span>1. 환국 (12연방 국가 &amp; 7세 환인)</span>
+            <span style="font-size:12px;">『환단고기』 전승</span>
+          </div>
+          <div class="sub-label">십이환국 (12연방 국가)</div>
+          <div id="grid-12states" class="states-grid"></div>
+          <div class="sub-label">7세 환인 계보 (1세 안파견 ~ 7세 지위리)</div>
+          <div id="grid-hwanin" class="genealogy-grid"></div>
+        </div>
+
+        <!-- 2. 신시배달 -->
+        <div class="era-section">
+          <div class="era-title-bar gold">
+            <span>2. 신시배달 (18세 환웅 핵심 인물)</span>
+            <span style="font-size:12px;">『환단고기』 · 건국 전승</span>
+          </div>
+          <div id="grid-baedal" class="genealogy-grid"></div>
+        </div>
+
+        <!-- 3. 단군조선 -->
+        <div class="era-section">
+          <div class="era-title-bar vermilion">
+            <span>3. 단군조선 (핵심 단군 계보)</span>
+            <span style="font-size:12px;">『삼국유사』 · 『환단고기』 전승</span>
+          </div>
+          <div id="grid-dangun" class="genealogy-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 쉬운 핵심 암기팁 -->
+    <section id="screen-tips" class="hidden fade-in">
+      <div class="panel">
+        <div style="margin-bottom:22px;border-bottom:1.5px solid var(--bg-hanji-dark);padding-bottom:14px;">
+          <span style="font-size:12px;font-weight:800;color:var(--vermilion);">초보자용 한 장 요약</span>
+          <h2 class="serif" style="font-size:25px;margin-top:2px;">고대사 쉬운 핵심 암기팁</h2>
+          <p style="font-size:13.5px;color:var(--ink-light);margin-top:4px;">3단계 큰 흐름과 핵심 키워드 6선, 그리고 전승과 역사학의 시선까지 한 번에 정리했습니다.</p>
+        </div>
+
+        <!-- 3단계 시각 연표 -->
+        <div class="tips-block">
+          <h3 class="serif">1. 고대사 3단계 흐름 연표</h3>
+          <div class="timeline-grid">
+            <div class="tl-card">
+              <div class="tl-step">1단계 · 환국</div>
+              <div class="tl-title serif">천산 일대 12연방 전승</div>
+              <div class="tl-desc">1세 안파견부터 7세 지위리 환인까지 12개 연방(십이환국)을 다스렸다는 전승 시대입니다.</div>
+            </div>
+            <div class="tl-card gold">
+              <div class="tl-step">2단계 · 신시배달</div>
+              <div class="tl-title serif">백두산 신시 개천 · 치우천황</div>
+              <div class="tl-desc">1세 거발환 환웅이 신시에 나라를 열고(개천), 14세 자오지(치우천황) 등이 활약한 시대 전승입니다.</div>
+            </div>
+            <div class="tl-card vermilion">
+              <div class="tl-step">3단계 · 단군조선</div>
+              <div class="tl-title serif">홍익인간 · 고조선 개국</div>
+              <div class="tl-desc">단군왕검이 “널리 인간을 이롭게 하라(홍익인간)”는 이념으로 고조선을 세웠습니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 핵심 키워드 6선 -->
+        <div class="tips-block">
+          <h3 class="serif">2. 한눈에 보는 핵심 키워드 6선</h3>
+          <div class="top6-grid">
+            <div class="top6-card">
+              <span class="pill pill-indigo">우주론</span>
+              <h4 class="serif">천·지·인 (삼신)</h4>
+              <p>하늘(천)·땅(지)·사람(인)이 하나로 조화를 이룬다는 우리 고대 사상의 중심 개념입니다.</p>
+            </div>
+            <div class="top6-card vermilion">
+              <span class="pill pill-vermilion">건국 이념</span>
+              <h4 class="serif">홍익인간</h4>
+              <p>“널리 인간 세계를 이롭게 한다”는 뜻으로, 단군조선과 오늘날 교육 이념의 뿌리입니다.</p>
+            </div>
+            <div class="top6-card">
+              <span class="pill pill-indigo">7세 환인</span>
+              <h4 class="serif">안파견 · 지위리</h4>
+              <p>환국의 첫 번째(1세 안파견)와 마지막(7세 지위리) 환인으로, 계보의 시작과 끝을 이룹니다.</p>
+            </div>
+            <div class="top6-card">
+              <span class="pill pill-indigo">연방 전승</span>
+              <h4 class="serif">12환국</h4>
+              <p>비리국, 양운국, 구막한국, 수밀이국 등 환국 아래 12개의 연방 국가가 있었다는 전승입니다.</p>
+            </div>
+            <div class="top6-card gold">
+              <span class="pill pill-gold">신시배달</span>
+              <h4 class="serif">거발환 · 치우천황</h4>
+              <p>신시배달을 연 1세 거발환 환웅과, 무신·전쟁의 영웅으로 유명한 14세 자오지(치우천황)입니다.</p>
+            </div>
+            <div class="top6-card vermilion">
+              <span class="pill pill-vermilion">고조선 시조</span>
+              <h4 class="serif">단군왕검</h4>
+              <p>제사장(단군)과 정치 지도자(왕검)를 겸한 제정일치 군주로 고조선을 개국했습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 전승과 역사학의 시선 -->
+        <div class="tips-block">
+          <div class="compare-box">
+            <h4 class="serif">전승과 역사학의 시선 (객관적 구분)</h4>
+            <p><strong>• 『삼국유사』(1281, 일연):</strong> 환인–환웅–단군왕검으로 이어지는 단군 신화와 고조선 건국 기록을 담고 있는 고려 시대 대표 문헌입니다.</p>
+            <p><strong>• 『환단고기』(전승 문헌):</strong> 단군조선 이전의 <strong>십이환국·7세 환인·신시배달 18세 환웅</strong>과 47세 단군 계보를 확장해 서술한 문헌으로, 현대 학계에서는 위서 논란 및 후대 전승 자료로 구분합니다.</p>
+            <p><strong>• 주류 고고학·역사학:</strong> 청동기 문화와 『삼국유사』·『사기』·『한서』 등의 교차 기록을 토대로 고조선의 형성과 발전(팔조법 등)을 연구합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 상세 모달 -->
+  <div id="detail-modal" class="modal-backdrop hidden" onclick="closeBackdrop(event)">
+    <div class="modal-card fade-in">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-head">
+        <div id="m-order" class="modal-order serif">1세</div>
+        <div>
+          <div id="m-era" style="font-size:12px;font-weight:700;color:var(--indigo);">환국 (7세 환인)</div>
+          <h3 id="m-name" class="serif" style="font-size:21px;font-weight:900;">안파견 환인</h3>
+        </div>
+      </div>
+      <div class="modal-info">
+        <div class="info-row">
+          <span class="info-label">핵심 키워드</span>
+          <span id="m-kw" style="font-weight:700;color:var(--ink);">환국 건국, 천·지·인</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">전승 구분</span>
+          <span id="m-source">『환단고기』 전승</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="serif" style="font-size:14px;color:var(--vermilion);margin-bottom:4px;">쉬운 요약 설명</h4>
+        <p id="m-desc" style="font-size:14px;color:var(--ink);line-height:1.6;"></p>
+      </div>
+      <div style="margin-top:18px;text-align:right;">
+        <button class="btn btn-indigo" style="width:auto;padding:9px 20px;" onclick="closeModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    고대사 마스터: 환국·신시배달·단군조선 · 전승과 기록을 쉽고 균형 있게 만나는 학습 게임
+  </footer>
+
+  <script>
+    // 십이환국 12연방 국가 목록
+    const HWANGUK_12_STATES = [
+      "비리국", "양운국", "구막한국", "구다천국", "일군국", "우루국",
+      "객현한국", "구모액국", "매구여국", "사납아국", "선비국", "수밀이국"
+    ];
+
+    // 전체 계보 데이터
+    const LINEAGE_DATA = [
+      // 1. 환국 7세 환인
+      { id: "h1", eraKey: "hwanin", eraLabel: "환국 (7세 환인)", orderText: "1세", name: "안파견 환인", kw: "환국 건국 · 천산 일대", source: "『환단고기』 전승", shared: false, brief: "환국의 초대 지도자", desc: "『환단고기』 전승에서 천산 일대에 12연방 국가(십이환국)의 시대를 연 첫 번째 환인으로 기록됩니다." },
+      { id: "h2", eraKey: "hwanin", eraLabel: "환국 (7세 환인)", orderText: "2세", name: "혁서 환인", kw: "2세 환인 · 계승", source: "『환단고기』 전승", shared: false, brief: "안파견 뒤를 이은 2세", desc: "안파견 환인의 뒤를 이어 환국의 연방 질서와 공동체를 안정적으로 다스렸다고 전해집니다." },
+      { id: "h3", eraKey: "hwanin", eraLabel: "환국 (7세 환인)", orderText: "3세", name: "고시리 환인", kw: "3세 환인 · 백성 교화", source: "『환단고기』 전승", shared: false, brief: "3세 환인 계승", desc: "환국의 3세 환인으로, 농사와 생활 문화를 이어가며 연방 국가를 다스렸다는 전승이 있습니다." },
+      { id: "h4", eraKey: "hwanin", eraLabel: "환국 (7세 환인)", orderText: "4세", name: "주우양 환인", kw: "4세 환인 · 안정기", source: "『환단고기』 전승", shared: false, brief: "4세 환인 계승", desc: "환국의 4세 환인으로, 천·지·인 사상 아래 12환국의 평화로운 시대를 이어갔다고 전해집니다." },
+      { id: "h5", eraKey: "hwanin", eraLabel: "환국 (7세 환인)", orderText: "5세", name: "석제임 환인", kw: "5세 환인 · 연방 유지", source: "『환단고기』 전승", shared: false, brief: "5세 환인 계승", desc: "환국의 5세 환인으로, 여러 연방 국가들의 교류와 질서를 유지한 지도자로 기록되어 있습니다." },
+      { id: "h6", eraKey: "hwanin", eraLabel: "환국 (7세 환인)", orderText: "6세", name: "구을리 환인", kw: "6세 환인 · 후기", source: "『환단고기』 전승", shared: false, brief: "6세 환인 계승", desc: "환국의 6세 환인으로, 마지막 7세 지위리 환인에게 뜻을 전하는 가교 역할을 했다고 전해집니다." },
+      { id: "h7", eraKey: "hwanin", eraLabel: "환국 (7세 환인)", orderText: "7세", name: "지위리 환인", kw: "환국 마지막 · 신시 개천 연결", source: "『환단고기』 전승", shared: false, brief: "거발환 환웅에게 개천 허락", desc: "환국의 마지막 7세 환인으로, 백두산 일대에 새로운 나라(신시배달)를 열려는 거발환 환웅에게 뜻을 전했다고 기록됩니다." },
+
+      // 2. 신시배달 핵심 인물 (18세 환웅 중 핵심 5인)
+      { id: "b1", eraKey: "baedal", eraLabel: "신시배달 (18세 환웅)", orderText: "1세", name: "거발환 환웅", kw: "신시 개천 · 홍익인간", source: "『삼국유사』·『환단고기』 공통 전승", shared: true, brief: "백두산 신시에 배달국 개천", desc: "환인의 뜻을 받아 태백산(백두산) 신단수 아래 신시를 열고 ‘홍익인간’의 이념으로 백성을 다스린 1세 환웅입니다." },
+      { id: "b2", eraKey: "baedal", eraLabel: "신시배달 (18세 환웅)", orderText: "5세", name: "태우의 환웅", kw: "복희 전승 · 역학", source: "『환단고기』 전승", shared: false, brief: "아들 태호 복희 전승", desc: "『환단고기』에서는 동양 고대 팔괘와 역학의 시조로 알려진 ‘태호 복희’가 태우의 환웅의 아들이라고 전합니다." },
+      { id: "b3", eraKey: "baedal", eraLabel: "신시배달 (18세 환웅)", orderText: "8세", name: "안부련 환웅", kw: "농업 · 신농씨 전승", source: "『환단고기』 전승", shared: false, brief: "신농(농업·의약) 교류 전승", desc: "8세 환웅 시기에 농사와 의약을 발전시킨 ‘염제 신농’과 관련된 동아시아 고대 문화 교류 전승이 이어집니다." },
+      { id: "b4", eraKey: "baedal", eraLabel: "신시배달 (18세 환웅)", orderText: "14세", name: "자오지 환웅 (치우천황)", kw: "치우천황 · 철기·무신", source: "『환단고기』 전승", shared: false, brief: "전쟁의 영웅 · 청동/철기 상징", desc: "탁록 대전에서 황제 헌원과 맞선 영웅 ‘치우천황’으로 알려져 있으며, 강인한 기상과 군사력의 상징입니다." },
+      { id: "b5", eraKey: "baedal", eraLabel: "신시배달 (18세 환웅)", orderText: "18세", name: "거불단 환웅", kw: "배달 마지막 · 단군의 부친", source: "『환단고기』 전승", shared: false, brief: "단군왕검의 부친 전승", desc: "신시배달 18세 환웅 중 마지막 지도자로, 단군조선의 시조 단군왕검의 아버지로 전해집니다." },
+
+      // 3. 단군조선 핵심 단군
+      { id: "d1", eraKey: "dangun", eraLabel: "단군조선 (고조선)", orderText: "1세", name: "단군왕검", kw: "홍익인간 · 고조선 개국", source: "『삼국유사』·『환단고기』 공통 전승", shared: true, brief: "제정일치 군주 · 고조선 시조", desc: "제사장(단군)과 정치 지도자(왕검)를 겸하며 홍익인간의 이념으로 아사달에 고조선(단군조선)을 세운 시조입니다." },
+      { id: "d2", eraKey: "dangun", eraLabel: "단군조선 (고조선)", orderText: "3세", name: "가륵 단군", kw: "가림토 문자 전승", source: "『환단고기』 전승", shared: false, brief: "가림토 38자 창제 전승", desc: "『환단고기』에서는 백성들이 뜻을 쉽게 통하도록 삼랑 을보륵에게 명해 ‘가림토’ 문자 38자를 만들게 했다고 전합니다." },
+      { id: "d3", eraKey: "dangun", eraLabel: "단군조선 (고조선)", orderText: "13세", name: "흘달 단군", kw: "팔조법 · 사회 질서", source: "『환단고기』 전승", shared: false, brief: "제도·법률 정비 전승", desc: "단군조선 중기에 나라의 제도와 농업을 정비하고, 고조선 사회의 질서(팔조법 전통)를 다졌다고 전해집니다." },
+      { id: "d4", eraKey: "dangun", eraLabel: "단군조선 (고조선)", orderText: "44세", name: "구물 단군", kw: "대부여 개칭 전승", source: "『환단고기』 전승", shared: false, brief: "국호를 ‘대부여’로 개칭", desc: "『환단고기』에서는 44세 구물 단군이 도읍을 옮기고 국호를 ‘대부여’로 고쳐 나라를 새롭게 했다고 기록합니다." },
+      { id: "d5", eraKey: "dangun", eraLabel: "단군조선 (고조선)", orderText: "47세", name: "고열가 단군", kw: "단군조선 마지막", source: "『환단고기』 전승", shared: false, brief: "47세 단군 시대 마무리", desc: "『환단고기』 전승상 마지막 단군으로, 이후 열국 시대로 넘어가며 새로운 고대 국가들이 등장합니다." }
+    ];
+
+    // 모드 1: 환국·배달·단군 핵심 퀴즈 (12문제)
+    const ACHIEVEMENT_QUIZ = [
+      {
+        sub: "환국 · 12연방 국가 전승",
+        q: "『환단고기』에서 12환국(십이환국) 연방에 속하지 않는 나라는?",
+        hint: "비리국, 양운국, 구막한국, 수밀이국 등을 떠올려 보세요",
+        correct: "백제국",
+        meta: "『환단고기』 전승",
+        desc: "비리국·양운국·구막한국·구다천국·일군국·우루국·객현한국·구모액국·매구여국·사납아국·선비국·수밀이국이 12환국입니다.",
+        options: [
+          { name: "백제국", sub: "삼국 시대 국가" },
+          { name: "비리국", sub: "십이환국 중 하나" },
+          { name: "양운국", sub: "십이환국 중 하나" },
+          { name: "구막한국", sub: "십이환국 중 하나" }
+        ]
+      },
+      {
+        sub: "환국 · 12연방 국가 전승",
+        q: "십이환국 중 ‘수밀이국’과 함께 천산 일대 연방을 이루었다고 전해지는 나라는?",
+        hint: "7세 환인이 다스린 12개 연방 중 하나",
+        correct: "선비국",
+        meta: "『환단고기』 전승",
+        desc: "선비국과 수밀이국은 『환단고기』에 기록된 십이환국 12개 연방의 마지막 두 나라입니다.",
+        options: [
+          { name: "선비국", sub: "십이환국 연방" },
+          { name: "탐라국", sub: "제주 고대국" },
+          { name: "옥저", sub: "초기 철기 국가" },
+          { name: "동예", sub: "초기 철기 국가" }
+        ]
+      },
+      {
+        sub: "환국 · 7세 환인",
+        q: "환국의 첫 번째 지도자(1세 환인)로 십이환국 시대를 열었다고 전해지는 인물은?",
+        hint: "7세 환인의 시작",
+        correct: "안파견 환인",
+        meta: "환국 1세 환인",
+        desc: "1세 안파견 환인을 시작으로 혁서·고시리·주우양·석제임·구을리·지위리까지 7세 환인이 이어집니다.",
+        options: [
+          { name: "안파견 환인", sub: "환국 1세" },
+          { name: "지위리 환인", sub: "환국 7세" },
+          { name: "거발환 환웅", sub: "신시배달 1세" },
+          { name: "단군왕검", sub: "단군조선 1세" }
+        ]
+      },
+      {
+        sub: "환국 · 7세 환인",
+        q: "환국의 마지막 7세 환인으로, 거발환 환웅에게 신시 개천의 뜻을 전한 인물은?",
+        hint: "안파견으로 시작해 이 분으로 끝남",
+        correct: "지위리 환인",
+        meta: "환국 7세 환인",
+        desc: "7세 지위리 환인이 환국의 마지막 환인으로, 이후 신시배달 시대가 열렸다는 전승이 있습니다.",
+        options: [
+          { name: "지위리 환인", sub: "환국 7세" },
+          { name: "혁서 환인", sub: "환국 2세" },
+          { name: "고시리 환인", sub: "환국 3세" },
+          { name: "석제임 환인", sub: "환국 5세" }
+        ]
+      },
+      {
+        sub: "신시배달 · 개천 전승",
+        q: "백두산(태백산) 신단수 아래 신시를 열고 배달국을 세운 1세 환웅은?",
+        hint: "환인의 뜻을 받아 홍익인간 이념으로 개천",
+        correct: "거발환 환웅",
+        meta: "신시배달 1세",
+        desc: "거발환 환웅은 신시에 나라를 열고 홍익인간의 이념으로 세상을 교화한 1세 환웅입니다.",
+        options: [
+          { name: "거발환 환웅", sub: "신시배달 1세" },
+          { name: "자오지 환웅", sub: "치우천황 (14세)" },
+          { name: "태우의 환웅", sub: "신시배달 5세" },
+          { name: "거불단 환웅", sub: "신시배달 18세" }
+        ]
+      },
+      {
+        sub: "신시배달 · 14세 환웅",
+        q: "‘치우천황’으로 불리며 용맹한 기상과 군사력의 상징이 된 신시배달 14세 환웅은?",
+        hint: "탁록 대전의 영웅",
+        correct: "자오지 환웅",
+        meta: "신시배달 14세 · 치우천황",
+        desc: "14세 자오지 환웅은 치우천황으로 널리 알려져 있으며, 강한 무력과 개척의 상징입니다.",
+        options: [
+          { name: "자오지 환웅", sub: "치우천황" },
+          { name: "안부련 환웅", sub: "신시배달 8세" },
+          { name: "거발환 환웅", sub: "신시배달 1세" },
+          { name: "안파견 환인", sub: "환국 1세" }
+        ]
+      },
+      {
+        sub: "신시배달 · 동아시아 문화 전승",
+        q: "『환단고기』에서 5세 태우의 환웅의 아들로 전해지며, 팔괘·역학의 시조로 알려진 인물은?",
+        hint: "‘태호 □□’",
+        correct: "복희",
+        meta: "『환단고기』 전승",
+        desc: "『환단고기』는 동양 고대 역학의 시조 복희를 신시배달 5세 태우의 환웅의 아들로 서술합니다.",
+        options: [
+          { name: "복희", sub: "팔괘·역학 전승" },
+          { name: "신농", sub: "농업·의약 전승" },
+          { name: "을보륵", sub: "가림토 문자 전승" },
+          { name: "왕검", sub: "고조선 시조" }
+        ]
+      },
+      {
+        sub: "신시배달 · 농업 전승",
+        q: "동아시아 고대 전승에서 백성에게 농사와 의약을 가르친 상징적 인물은?",
+        hint: "염제 □□",
+        correct: "신농",
+        meta: "고대 문화 교류 전승",
+        desc: "염제 신농은 농사와 약초(의약)를 백성에게 가르친 인물로 전해집니다.",
+        options: [
+          { name: "신농", sub: "농업·의약 상징" },
+          { name: "복희", sub: "팔괘·역학 상징" },
+          { name: "치우", sub: "전쟁의 영웅" },
+          { name: "가륵", sub: "단군조선 3세" }
+        ]
+      },
+      {
+        sub: "단군조선 · 건국 이념",
+        q: "“널리 인간 세계를 이롭게 한다”는 뜻의 단군조선 건국 이념은?",
+        hint: "오늘날 대한민국 교육의 기본 이념",
+        correct: "홍익인간",
+        meta: "『삼국유사』 공통 전승",
+        desc: "홍익인간(弘益人間)은 단군조선의 건국 이념으로 널리 알려져 있습니다.",
+        options: [
+          { name: "홍익인간", sub: "널리 인간을 이롭게 함" },
+          { name: "숭유억불", sub: "조선의 정책" },
+          { name: "삼국통일", sub: "신라의 과제" },
+          { name: "북진정책", sub: "고려 태조의 정책" }
+        ]
+      },
+      {
+        sub: "단군조선 · 건국 신화",
+        q: "『삼국유사』 단군 신화에서 곰과 호랑이가 쑥과 마늘을 먹으며 견딘 기간은?",
+        hint: "3 × 7 = 21일",
+        correct: "삼칠일 (21일)",
+        meta: "『삼국유사』 전승",
+        desc: "곰은 삼칠일(21일) 동안 햇빛을 보지 않고 견뎌 웅녀가 되었고, 단군왕검을 낳았습니다.",
+        options: [
+          { name: "삼칠일 (21일)", sub: "곰이 인내한 기간" },
+          { name: "백일 (100일)", sub: "원래 기한" },
+          { name: "칠일 (7일)", sub: "일주일" },
+          { name: "일년 (365일)", sub: "한 해" }
+        ]
+      },
+      {
+        sub: "단군조선 · 제정일치 군주",
+        q: "제사장(단군)과 정치 지도자(왕검)를 겸하여 고조선을 세운 시조는?",
+        hint: "고조선의 초대 군주",
+        correct: "단군왕검",
+        meta: "『삼국유사』·『환단고기』 공통",
+        desc: "단군왕검은 종교와 정치를 함께 이끈 제정일치 지도자로 고조선을 개국했습니다.",
+        options: [
+          { name: "단군왕검", sub: "단군조선 1세" },
+          { name: "고열가 단군", sub: "단군조선 47세" },
+          { name: "거불단 환웅", sub: "신시배달 18세" },
+          { name: "안파견 환인", sub: "환국 1세" }
+        ]
+      },
+      {
+        sub: "고조선 · 초기 법률",
+        q: "고조선 사회에서 백성의 생명과 재산, 질서를 지키기 위해 시행된 법은?",
+        hint: "원래 8개 조항으로 전해지는 법",
+        correct: "팔조법 (8조법)",
+        meta: "고조선 정사·문헌 기록",
+        desc: "고조선은 살인·상해·절도 등을 엄하게 다스리는 팔조법으로 사회 질서를 유지했습니다.",
+        options: [
+          { name: "팔조법 (8조법)", sub: "고조선의 기본 법" },
+          { name: "경국대전", sub: "조선의 기본 법전" },
+          { name: "대동법", sub: "조선 후기 세법" },
+          { name: "과거제", sub: "고려 광종 때 도입" }
+        ]
+      }
+    ];
+
+    // 모드 2: 시대 흐름 & 순서 맞추기 (8문제)
+    const ORDER_QUIZ = [
+      {
+        sub: "고대사 3단계 큰 흐름",
+        q: "『환단고기』 전승에서 가장 먼저 등장한 첫 번째 시대는?",
+        hint: "환국 → 신시배달 → 단군조선",
+        correct: "환국 (십이환국)",
+        meta: "1단계 · 환국",
+        desc: "환국(12연방·7세 환인)이 가장 먼저이며, 그 뒤 신시배달, 단군조선 순서로 이어집니다.",
+        options: [
+          { name: "환국 (십이환국)", sub: "천산 일대 12연방" },
+          { name: "신시배달", sub: "백두산 신시 개천" },
+          { name: "단군조선", sub: "고조선 개국" },
+          { name: "고구려", sub: "삼국 시대" }
+        ]
+      },
+      {
+        sub: "환국 7세 환인 순서",
+        q: "다음 중 환국 7세 환인에서 더 먼저 지도자가 된 인물은?",
+        hint: "1세 안파견 → 2세 혁서 → ... → 7세 지위리",
+        correct: "안파견 환인 (1세)",
+        meta: "1세 안파견",
+        desc: "안파견 환인이 1세, 지위리 환인이 마지막 7세입니다.",
+        options: [
+          { name: "안파견 환인 (1세)", sub: "환국의 시작" },
+          { name: "지위리 환인 (7세)", sub: "환국의 마지막" },
+          { name: "거발환 환웅 (배달 1세)", sub: "신시배달 시작" },
+          { name: "단군왕검 (단군 1세)", sub: "고조선 시작" }
+        ]
+      },
+      {
+        sub: "환국 → 신시배달 전환",
+        q: "7세 지위리 환인의 시대가 끝나고 백두산 신시에 새로 열린 나라는?",
+        hint: "거발환 환웅이 세운 2단계 시대",
+        correct: "신시배달",
+        meta: "2단계 · 신시배달",
+        desc: "환국 다음으로 거발환 환웅이 백두산 신시에 배달국(신시배달)을 열었다고 전해집니다.",
+        options: [
+          { name: "신시배달", sub: "거발환 환웅" },
+          { name: "단군조선", sub: "단군왕검" },
+          { name: "부여", sub: "고대 연맹체" },
+          { name: "진국", sub: "한반도 남부" }
+        ]
+      },
+      {
+        sub: "신시배달 핵심 인물 순서",
+        q: "신시배달에서 ‘1세 거발환 환웅’과 ‘18세 거불단 환웅’ 사이에 활약한 14세 영웅은?",
+        hint: "치우천황으로 유명한 14세 환웅",
+        correct: "자오지 환웅 (치우천황)",
+        meta: "신시배달 14세",
+        desc: "1세 거발환 → 5세 태우의 → 8세 안부련 → 14세 자오지(치우천황) → 18세 거불단 순서입니다.",
+        options: [
+          { name: "자오지 환웅 (치우천황)", sub: "신시배달 14세" },
+          { name: "단군왕검", sub: "단군조선 1세" },
+          { name: "고열가 단군", sub: "단군조선 47세" },
+          { name: "안파견 환인", sub: "환국 1세" }
+        ]
+      },
+      {
+        sub: "신시배달 → 단군조선 전환",
+        q: "다음 중 가장 나중에(세 번째 단계에) 개국한 나라는?",
+        hint: "홍익인간 · 단군왕검",
+        correct: "단군조선 (고조선)",
+        meta: "3단계 · 단군조선",
+        desc: "환국 → 신시배달 → 단군조선(고조선) 순서로 개국했습니다.",
+        options: [
+          { name: "단군조선 (고조선)", sub: "단군왕검" },
+          { name: "신시배달", sub: "거발환 환웅" },
+          { name: "환국", sub: "안파견 환인" },
+          { name: "십이환국 (비리국 등)", sub: "환국 12연방" }
+        ]
+      },
+      {
+        sub: "단군조선 내부 순서",
+        q: "『환단고기』 단군조선 계보에서 가장 먼저 재위한 단군은?",
+        hint: "1세 단군왕검 → 3세 가륵 → 44세 구물 → 47세 고열가",
+        correct: "단군왕검 (1세)",
+        meta: "단군조선 1세",
+        desc: "1세 단군왕검이 시조이며, 3세 가륵, 13세 흘달, 44세 구물, 47세 고열가 순서입니다.",
+        options: [
+          { name: "단군왕검 (1세)", sub: "시조" },
+          { name: "가륵 단군 (3세)", sub: "가림토 문자 전승" },
+          { name: "구물 단군 (44세)", sub: "대부여 개칭 전승" },
+          { name: "고열가 단군 (47세)", sub: "마지막 단군" }
+        ]
+      },
+      {
+        sub: "단군조선 중·후기 순서",
+        q: "『환단고기』에서 44세 구물 단군이 국호를 바꾸었다고 전해지는 이름은?",
+        hint: "고조선에서 □□□로 개칭 전승",
+        correct: "대부여",
+        meta: "44세 구물 단군",
+        desc: "44세 구물 단군이 도읍을 옮기고 국호를 ‘대부여’로 고쳤다고 전해집니다.",
+        options: [
+          { name: "대부여", sub: "44세 구물 단군" },
+          { name: "십이환국", sub: "1단계 환국" },
+          { name: "신시배달", sub: "2단계 배달국" },
+          { name: "후고구려", sub: "궁예 (901)" }
+        ]
+      },
+      {
+        sub: "전체 마무리",
+        q: "다음 중 환국·신시배달·단군조선 전승에서 가장 마지막에 등장하는 인물은?",
+        hint: "단군조선 47세 마지막 단군",
+        correct: "고열가 단군 (47세)",
+        meta: "단군조선 마지막",
+        desc: "안파견(환국 1세) → 거발환(배달 1세) → 단군왕검(단군 1세) → 고열가(단군 47세) 순서입니다.",
+        options: [
+          { name: "고열가 단군 (47세)", sub: "단군조선 마지막" },
+          { name: "안파견 환인 (1세)", sub: "환국 1세" },
+          { name: "거발환 환웅 (1세)", sub: "신시배달 1세" },
+          { name: "단군왕검 (1세)", sub: "단군조선 1세" }
+        ]
+      }
+    ];
+
+    let currentMode = 'achievement';
+    let questions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let locked = false;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function switchTab(tab) {
+      ['home', 'quiz', 'result', 'genealogy', 'tips'].forEach(id => {
+        document.getElementById(`screen-${id}`).classList.add('hidden');
+      });
+      ['home', 'genealogy', 'tips'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.remove('active');
+      });
+
+      document.getElementById(`screen-${tab}`).classList.remove('hidden');
+      if (tab === 'home' || tab === 'quiz' || tab === 'result') {
+        document.getElementById('tab-home').classList.add('active');
+      } else {
+        document.getElementById(`tab-${tab}`).classList.add('active');
+      }
+
+      if (tab === 'genealogy') renderGenealogy();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startGame(mode) {
+      currentMode = mode;
+      currentIdx = 0;
+      score = 0;
+      locked = false;
+
+      const pill = document.getElementById('quiz-mode-pill');
+      if (mode === 'achievement') {
+        pill.textContent = '모드 1 · 환국·배달·단군 핵심 퀴즈';
+        pill.className = 'pill pill-indigo';
+        questions = shuffle(ACHIEVEMENT_QUIZ).map(item => ({
+          ...item,
+          options: shuffle(item.options)
+        }));
+      } else {
+        pill.textContent = '모드 2 · 시대 흐름 & 순서 맞추기';
+        pill.className = 'pill pill-gold';
+        questions = shuffle(ORDER_QUIZ).map(item => ({
+          ...item,
+          options: shuffle(item.options)
+        }));
+      }
+
+      ['home', 'result', 'genealogy', 'tips'].forEach(id => document.getElementById(`screen-${id}`).classList.add('hidden'));
+      document.getElementById('screen-quiz').classList.remove('hidden');
+      document.getElementById('tab-home').classList.add('active');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const q = questions[currentIdx];
+      const total = questions.length;
+
+      document.getElementById('quiz-progress-text').textContent = `${currentIdx + 1} / ${total}`;
+      document.getElementById('quiz-score').textContent = score;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      document.getElementById('quiz-sub').textContent = q.sub;
+      document.getElementById('quiz-question').textContent = q.q;
+
+      const hintEl = document.getElementById('quiz-hint');
+      hintEl.textContent = `힌트: ${q.hint}`;
+      hintEl.classList.remove('hidden');
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const wrap = document.getElementById('quiz-options');
+      wrap.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <div>
+            <div class="opt-name serif">${opt.name}</div>
+            <div class="opt-sub">${opt.sub}</div>
+          </div>
+          <span class="opt-badge">선택</span>
+        `;
+        btn.onclick = () => checkAnswer(opt, btn);
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById('btn-next').textContent =
+        currentIdx === total - 1 ? '결과 & 전체 계보 보기 →' : '다음 문제 →';
+    }
+
+    function checkAnswer(selected, clickedBtn) {
+      if (locked) return;
+      locked = true;
+
+      const q = questions[currentIdx];
+      const isRight = selected.name === q.correct;
+
+      document.querySelectorAll('.option-btn').forEach(b => {
+        b.disabled = true;
+        const name = b.querySelector('.opt-name').textContent;
+        if (name === q.correct) {
+          b.classList.add('correct');
+          b.querySelector('.opt-badge').textContent = '정답';
+        }
+      });
+
+      if (!isRight) {
+        clickedBtn.classList.add('wrong');
+        clickedBtn.querySelector('.opt-badge').textContent = '오답';
+      } else {
+        score += 10;
+        document.getElementById('quiz-score').textContent = score;
+      }
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden', 'wrong');
+      if (!isRight) fb.classList.add('wrong');
+
+      document.getElementById('feedback-title').textContent = isRight
+        ? `O 정답입니다! ${q.correct}`
+        : `X 아쉽습니다! 정답은 ${q.correct}`;
+      document.getElementById('feedback-meta').textContent = q.meta;
+      document.getElementById('feedback-desc').textContent = q.desc;
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        const total = questions.length;
+        const max = total * 10;
+        const correctCnt = score / 10;
+        document.getElementById('result-score').textContent = `${score} / ${max}점`;
+        document.getElementById('result-detail').textContent = `${total}문제 중 ${correctCnt}문제 정답`;
+        document.getElementById('result-title').textContent =
+          correctCnt >= total - 1 ? '대단해요! 고대사 마스터!' :
+          correctCnt >= Math.ceil(total * 0.6) ? '아주 훌륭합니다!' : '좋은 출발입니다!';
+        document.getElementById('screen-quiz').classList.add('hidden');
+        document.getElementById('screen-result').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderGenealogy() {
+      // 12환국 국가 뱃지
+      const stGrid = document.getElementById('grid-12states');
+      stGrid.innerHTML = '';
+      HWANGUK_12_STATES.forEach((st, idx) => {
+        const el = document.createElement('div');
+        el.className = 'state-badge';
+        el.textContent = `${idx + 1}. ${st}`;
+        stGrid.appendChild(el);
+      });
+
+      const hGrid = document.getElementById('grid-hwanin');
+      const bGrid = document.getElementById('grid-baedal');
+      const dGrid = document.getElementById('grid-dangun');
+      hGrid.innerHTML = '';
+      bGrid.innerHTML = '';
+      dGrid.innerHTML = '';
+
+      LINEAGE_DATA.forEach(item => {
+        const card = document.createElement('button');
+        card.className = `king-card ${item.eraKey === 'baedal' ? 'baedal' : (item.eraKey === 'dangun' ? 'dangun' : '')}`;
+        card.onclick = () => openModal(item);
+        card.innerHTML = `
+          <div class="king-top">
+            <span class="order-tag">${item.orderText}</span>
+            <span class="source-tag ${item.shared ? 'shared' : ''}">${item.shared ? '공통 전승' : '환단고기'}</span>
+          </div>
+          <div class="king-name serif">${item.name}</div>
+          <div class="king-note">${item.brief}</div>
+        `;
+        if (item.eraKey === 'hwanin') hGrid.appendChild(card);
+        else if (item.eraKey === 'baedal') bGrid.appendChild(card);
+        else dGrid.appendChild(card);
+      });
+    }
+
+    function openModal(item) {
+      const orderEl = document.getElementById('m-order');
+      orderEl.textContent = item.orderText;
+      orderEl.className = `modal-order serif ${item.eraKey === 'baedal' ? 'gold' : (item.eraKey === 'dangun' ? 'vermilion' : '')}`;
+
+      const eraEl = document.getElementById('m-era');
+      eraEl.textContent = item.eraLabel;
+      eraEl.style.color = item.eraKey === 'baedal' ? 'var(--gold-dark)' : (item.eraKey === 'dangun' ? 'var(--vermilion)' : 'var(--indigo)');
+
+      document.getElementById('m-name').textContent = item.name;
+      document.getElementById('m-kw').textContent = item.kw;
+      document.getElementById('m-source').textContent = item.source;
+      document.getElementById('m-desc').textContent = item.desc;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function closeBackdrop(e) {
+      if (e.target.id === 'detail-modal') closeModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
