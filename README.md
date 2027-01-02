@@ -31,5 +31,6 @@
 - 4탄 글: https://ryuayeon-ai.blogspot.com/2026/12/making-my-own-baekje-to-later-baekje.html · 쇼츠: https://www.youtube.com/shorts/CexdI6b-4WQ
 - 5탄 글: https://ryuayeon-ai.blogspot.com/2026/12/making-my-own-gaya-to-daegaya-kings.html · 쇼츠: https://www.youtube.com/shorts/gbcCNfEk_bg
 - 6탄 글: https://ryuayeon-ai.blogspot.com/2027/01/making-my-own-goryeo-dynasty-34-kings.html · 쇼츠: https://www.youtube.com/shorts/uzRXuXHgsTg
+- 7탄 글: https://ryuayeon-ai.blogspot.com/2027/01/making-my-own-ancient-history-quiz-game.html · 쇼츠: https://www.youtube.com/shorts/KqJAIBshMs4
 
 © 류아연 · 류아연의 냥이와 AI 작업실 (https://ryuayeon-ai.blogspot.com/)
